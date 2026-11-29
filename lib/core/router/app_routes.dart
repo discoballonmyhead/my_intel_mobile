@@ -13,7 +13,6 @@ class AppRoutes {
   static const String feed = '/feed';
   static const String articles = '/articles';
   static const String live = '/live';
-  static const String reels = '/reels';
   static const String messages = '/messages';
   static const String profile = '/profile';
 
@@ -67,7 +66,6 @@ class AppRoutes {
   static const List<String> shellTabs = [
     feed,
     articles,
-    reels,
     messages,
     profile
   ];
@@ -93,7 +91,6 @@ class RouteNames {
   static const String feed = 'feed';
   static const String articles = 'articles';
   static const String live = 'live';
-  static const String reels = 'reels';
   static const String messages = 'messages';
   static const String newMessage = 'newMessage';
   static const String chat = 'chat';

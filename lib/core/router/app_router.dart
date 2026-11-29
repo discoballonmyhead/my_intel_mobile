@@ -17,7 +17,6 @@ import '../../features/comments/presentation/pages/post_detail_page.dart';
 import '../../features/e2ee/presentation/pages/restore_messages_page.dart';
 import '../../features/e2ee/presentation/pages/secure_messaging_page.dart';
 import '../../features/feed/presentation/pages/feed_page.dart';
-import '../../features/media/presentation/pages/reels_page.dart';
 import '../../features/messaging/presentation/cubits/chat_cubit.dart';
 import '../../features/messaging/presentation/cubits/new_conversation_cubit.dart';
 import '../../features/messaging/presentation/pages/chat_page.dart';
@@ -154,15 +153,6 @@ class AppRouter {
                   path: AppRoutes.articles,
                   name: RouteNames.articles,
                   builder: (context, state) => const ArticlesPage(),
-                ),
-              ],
-            ),
-            StatefulShellBranch(
-              routes: [
-                GoRoute(
-                  path: AppRoutes.reels,
-                  name: RouteNames.reels,
-                  builder: (context, state) => const ReelsPage(),
                 ),
               ],
             ),
