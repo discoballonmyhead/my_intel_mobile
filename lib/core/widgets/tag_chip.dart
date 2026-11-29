@@ -40,7 +40,7 @@ class TagChip extends StatelessWidget {
         ),
         child: Text(
           label.toUpperCase(),
-          style: AppTypography.mono(size: 9, color: effective, letterSpacing: 1),
+          style: AppTypography.label(size: 9, color: effective, letterSpacing: 1),
         ),
       ),
     );
@@ -78,7 +78,7 @@ class ConfidenceMeter extends StatelessWidget {
           ),
         ),
         const SizedBox(width: AppSpacing.xs),
-        Text('$confidence%', style: AppTypography.mono(size: 9, color: color)),
+        Text('$confidence%', style: AppTypography.label(size: 9, color: color)),
       ],
     );
   }

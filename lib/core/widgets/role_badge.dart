@@ -56,7 +56,7 @@ class RoleBadge extends StatelessWidget {
           const SizedBox(width: AppSpacing.xs),
           Text(
             role.label,
-            style: AppTypography.mono(size: 9, color: color, letterSpacing: 1),
+            style: AppTypography.label(size: 9, color: color, letterSpacing: 1),
           ),
         ],
       ),

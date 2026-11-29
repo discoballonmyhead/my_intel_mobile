@@ -57,7 +57,7 @@ class CommentComposer extends StatelessWidget {
                     const SizedBox(width: AppSpacing.xs),
                     Expanded(
                       child: Text(banner,
-                          style: AppTypography.mono(size: 9, color: palette.accent)),
+                          style: AppTypography.label(size: 9, color: palette.accent)),
                     ),
                     IconButton(
                       visualDensity: VisualDensity.compact,

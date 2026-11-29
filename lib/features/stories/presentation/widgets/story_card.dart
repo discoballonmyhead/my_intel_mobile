@@ -42,7 +42,7 @@ class StoryCard extends StatelessWidget {
                     ),
                     child: Text(
                       'BREAKING',
-                      style: AppTypography.mono(
+                      style: AppTypography.label(
                         size: 8,
                         color: Colors.white,
                         letterSpacing: 1,
@@ -55,7 +55,7 @@ class StoryCard extends StatelessWidget {
                 const Spacer(),
                 Text(
                   story.activityAt.timeAgo,
-                  style: AppTypography.mono(size: 9, color: palette.muted),
+                  style: AppTypography.label(size: 9, color: palette.muted),
                 ),
               ],
             ),
@@ -80,8 +80,8 @@ class StoryCard extends StatelessWidget {
                 const SizedBox(width: AppSpacing.xs),
                 Text(
                   '${story.sourceCount} '
-                  '${story.sourceCount == 1 ? 'SOURCE' : 'SOURCES'}',
-                  style: AppTypography.mono(
+                  '${story.sourceCount == 1 ? 'source' : 'sources'}',
+                  style: AppTypography.label(
                     size: 9,
                     color: story.isCorroborated ? palette.verified : palette.muted,
                   ),
@@ -94,7 +94,7 @@ class StoryCard extends StatelessWidget {
                     child: Text(
                       story.region!,
                       overflow: TextOverflow.ellipsis,
-                      style: AppTypography.mono(size: 9, color: palette.muted),
+                      style: AppTypography.label(size: 9, color: palette.muted),
                     ),
                   ),
                 ],

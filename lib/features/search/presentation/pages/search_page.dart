@@ -128,7 +128,7 @@ class _SearchPageState extends State<SearchPage> {
                         children: [
                           if (results.profiles.isNotEmpty) ...[
                             _SectionHeader(
-                              label: 'PEOPLE',
+                              label: 'People',
                               count: results.profiles.length,
                             ),
                             ...results.profiles.map(
@@ -138,7 +138,7 @@ class _SearchPageState extends State<SearchPage> {
                                   backgroundColor: palette.surface2,
                                   child: Text(
                                     p.username.characters.first.toUpperCase(),
-                                    style: AppTypography.mono(
+                                    style: AppTypography.label(
                                       size: 12,
                                       color: palette.accent,
                                     ),
@@ -147,8 +147,8 @@ class _SearchPageState extends State<SearchPage> {
                                 title: Text(p.username),
                                 subtitle: p.isAnalyst
                                     ? Text(
-                                        'CRED ${p.score}',
-                                        style: AppTypography.mono(
+                                        'Cred ${p.score}',
+                                        style: AppTypography.label(
                                           size: 9,
                                           color: palette.muted,
                                         ),
@@ -162,7 +162,7 @@ class _SearchPageState extends State<SearchPage> {
                           ],
                           if (results.stories.isNotEmpty) ...[
                             _SectionHeader(
-                              label: 'STORIES',
+                              label: 'Stories',
                               count: results.stories.length,
                             ),
                             ...results.stories.map(
@@ -175,7 +175,7 @@ class _SearchPageState extends State<SearchPage> {
                           ],
                           if (results.posts.isNotEmpty) ...[
                             _SectionHeader(
-                              label: 'POSTS',
+                              label: 'Posts',
                               count: results.posts.length,
                             ),
                             ...results.posts.map(
@@ -187,7 +187,7 @@ class _SearchPageState extends State<SearchPage> {
                                 ),
                                 subtitle: Text(
                                   '@${p.author?.username ?? 'unknown'}',
-                                  style: AppTypography.mono(
+                                  style: AppTypography.label(
                                     size: 9,
                                     color: palette.muted,
                                   ),
@@ -221,10 +221,9 @@ class _SectionHeader extends StatelessWidget {
       ),
       child: Text(
         '$label · $count',
-        style: AppTypography.mono(
+        style: AppTypography.label(
           size: 9,
           color: palette.muted,
-          letterSpacing: 1.5,
         ),
       ),
     );

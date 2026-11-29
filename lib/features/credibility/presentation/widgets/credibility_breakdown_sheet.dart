@@ -37,7 +37,7 @@ class CredibilityBreakdownSheet extends StatelessWidget {
     final postRows = <(String, String)>[
       ('News posts (last 6 months)', '${r.totalPosts}'),
       ('Cited in a story', '${r.totalCited}'),
-      ('Corroborated by other analysts', '${r.totalPeerCorr}'),
+      ('Corroborated by other verified sources', '${r.totalPeerCorr}'),
       ('Verified / confirmed reactions', '${r.positiveReactions}'),
       ('Disputed reactions', '${r.negativeReactions}'),
       ('Claims verified', '${r.verifiedClaims}'),
@@ -66,14 +66,14 @@ class CredibilityBreakdownSheet extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(bottom: 6),
                 child: Text('/ 100',
-                    style: AppTypography.mono(size: 10, color: palette.muted)),
+                    style: AppTypography.label(size: 10, color: palette.muted)),
               ),
             ],
           ),
           const SizedBox(height: AppSpacing.lg),
           _Row(
             label: r.isBaseline
-                ? 'New analyst baseline'
+                ? 'New verified source baseline'
                 : 'Average post score',
             value: '${r.baseScore}',
             strong: true,
@@ -87,15 +87,14 @@ class CredibilityBreakdownSheet extends StatelessWidget {
             value: signed(r.consistencyBoost),
           ),
           const SizedBox(height: AppSpacing.lg),
-          Text('SIGNALS',
-              style: AppTypography.mono(
-                  size: 10, color: palette.muted, letterSpacing: 1.5)),
+          Text('Signals',
+              style: AppTypography.label(size: 10, color: palette.muted)),
           const SizedBox(height: AppSpacing.xs),
           for (final (label, value) in postRows) _Row(label: label, value: value),
           const SizedBox(height: AppSpacing.lg),
           Text(
             'Each news post starts at 50: +20 if cited in a story, +10 if '
-            'posted 30+ min before that story, +15 if two other analysts '
+            'posted 30+ min before that story, +15 if two other verified sources '
             'reported the same tag or region within 24h, up to ±15 from '
             'reactions, and +15 / −30 / +5 for a verified / false / reversed '
             'claim.',

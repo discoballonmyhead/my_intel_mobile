@@ -207,7 +207,7 @@ class _FeedPageState extends State<FeedPage> {
             context,
             title: 'Delete post?',
             message: 'It disappears from every feed. This cannot be undone.',
-            confirmLabel: 'DELETE',
+            confirmLabel: 'Delete',
             destructive: true,
           );
           if (!confirmed || !mounted) return;

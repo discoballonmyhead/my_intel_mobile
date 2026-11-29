@@ -290,7 +290,7 @@ class _ReportCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
                 ),
                 child: Text(label,
-                    style: AppTypography.mono(
+                    style: AppTypography.label(
                         size: 8, weight: FontWeight.w700, color: ink, letterSpacing: 1)),
               ),
               const Spacer(),
@@ -382,7 +382,7 @@ class _MintCard extends StatelessWidget {
                       ),
                       const SizedBox(width: 5),
                       Text('PRIORITY',
-                          style: AppTypography.mono(
+                          style: AppTypography.label(
                               size: 8,
                               weight: FontWeight.w700,
                               color: palette.accent,

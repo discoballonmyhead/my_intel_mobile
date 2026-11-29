@@ -12,7 +12,7 @@ class AppDialogs {
     BuildContext context, {
     required String title,
     required String message,
-    String confirmLabel = 'CONFIRM',
+    String confirmLabel = 'Confirm',
     bool destructive = false,
   }) async {
     final palette = context.palette;
@@ -24,7 +24,7 @@ class AppDialogs {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('CANCEL'),
+            child: const Text('Cancel'),
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(true),
@@ -45,7 +45,7 @@ class AppDialogs {
     BuildContext context, {
     required String title,
     String hint = 'Reason',
-    String confirmLabel = 'CONFIRM',
+    String confirmLabel = 'Confirm',
     String? initialValue,
     bool isRequired = true,
     bool destructive = false,
@@ -139,7 +139,7 @@ class _ReasonDialogState extends State<_ReasonDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('CANCEL'),
+          child: const Text('Cancel'),
         ),
         FilledButton(
           onPressed: _canSubmit

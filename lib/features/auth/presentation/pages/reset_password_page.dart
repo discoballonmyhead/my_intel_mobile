@@ -47,13 +47,13 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
         if (_sent) {
           return AuthScaffold(
             topBar: AuthStatusBar(
-              label: 'LINK TRANSMITTED · 2/3',
+              label: 'Link sent · 2/3',
               dotColor: palette.verified,
               onBack: () => setState(() => _sent = false),
             ),
             stage: RecoveryStage(
               icon: Icons.mark_email_read_outlined,
-              caption: 'EMAIL SENT',
+              caption: 'Email sent',
               tint: palette.verified,
               waves: true,
             ),
@@ -99,7 +99,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                   ],
                 ),
                 const SizedBox(height: 6),
-                AuthPrimaryButton(label: 'BACK TO SIGN IN', onPressed: _backToSignIn),
+                AuthPrimaryButton(label: 'Back to sign in', onPressed: _backToSignIn),
               ],
             ),
           );
@@ -107,12 +107,12 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
 
         return AuthScaffold(
           topBar: AuthStatusBar(
-            label: 'SECURE RECOVERY · 1/3',
+            label: 'Secure recovery · 1/3',
             onBack: _backToSignIn,
           ),
           stage: const RecoveryStage(
             icon: Icons.key_rounded,
-            caption: 'RECOVER ACCESS',
+            caption: 'Recover access',
           ),
           form: Form(
             key: _formKey,
@@ -141,7 +141,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                 ),
                 const SizedBox(height: 14),
                 AuthPrimaryButton(
-                  label: 'SEND RESET LINK',
+                  label: 'Send reset link',
                   loading: state.isLoading,
                   onPressed: _send,
                 ),
@@ -194,10 +194,10 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
     return BlocBuilder<AuthCubit, AuthState>(
       builder: (context, state) {
         return AuthScaffold(
-          topBar: const AuthStatusBar(label: 'NEW CREDENTIALS · 3/3'),
+          topBar: const AuthStatusBar(label: 'New password · 3/3'),
           stage: const RecoveryStage(
             icon: Icons.lock_outline_rounded,
-            caption: 'SECURE',
+            caption: 'Secure',
           ),
           form: AutofillGroup(
             child: Column(
@@ -237,7 +237,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                     password: _password.text, confirm: _confirm.text),
                 const SizedBox(height: 16),
                 AuthPrimaryButton(
-                  label: 'UPDATE PASSWORD',
+                  label: 'Update password',
                   loading: state.isLoading,
                   onPressed: _ready ? _update : null,
                 ),

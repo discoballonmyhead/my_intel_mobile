@@ -73,9 +73,9 @@ class _LivePageState extends State<LivePage> {
     final apply = await AppDialogs.confirm(
       context,
       title: 'Live is for verified reporters',
-      message: 'Reporters and OSINT analysts can go live and attach their '
-          'sources. Request the Reporter badge and our team will review your work.',
-      confirmLabel: 'REQUEST',
+      message: 'Organizations and verified sources can go live and attach their '
+          'sources. Request the Organization badge and our team will review your work.',
+      confirmLabel: 'Request',
     );
     if (apply && mounted) await ReporterBadgeSheet.show(context);
   }
@@ -88,12 +88,12 @@ class _LivePageState extends State<LivePage> {
     final access = context.watch<AccessCubit>().state.access;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('LIVE')),
+      appBar: AppBar(title: const Text('Live')),
       floatingActionButton: FloatingActionButton.extended(
         heroTag: 'fab-live-go-live',
         onPressed: access.canReportNews ? _createStream : _explainBadge,
         icon: const Icon(Icons.videocam_outlined),
-        label: const Text('GO LIVE'),
+        label: const Text('Go live'),
       ),
       body: RefreshIndicator(
         onRefresh: provider.loadStreams,
@@ -177,7 +177,7 @@ class _StreamTile extends StatelessWidget {
                 Text(
                   '@${stream.host?.username ?? 'unknown'} · '
                   '${stream.isLive ? '${stream.viewerCount} watching' : 'scheduled'}',
-                  style: AppTypography.mono(size: 9, color: palette.muted),
+                  style: AppTypography.label(size: 9, color: palette.muted),
                 ),
               ],
             ),

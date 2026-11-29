@@ -37,7 +37,7 @@ class ReportStatusChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
       ),
       child: Text(status.label,
-          style: AppTypography.mono(size: 8, color: color, letterSpacing: 1)),
+          style: AppTypography.label(size: 8, color: color, letterSpacing: 1)),
     );
   }
 }

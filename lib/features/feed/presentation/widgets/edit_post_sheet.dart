@@ -67,7 +67,7 @@ class _EditPostSheetState extends State<EditPostSheet> {
               return FilledButton(
                 onPressed:
                     changed ? () => Navigator.of(context).pop(text) : null,
-                child: const Text('SAVE'),
+                child: const Text('Save'),
               );
             },
           ),
