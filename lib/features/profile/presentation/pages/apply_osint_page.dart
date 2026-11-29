@@ -80,7 +80,7 @@ class _ApplyOsintPageState extends State<ApplyOsintPage> {
 
         final muted = context.palette.muted;
         return Scaffold(
-          appBar: softAppBar(context, 'Become an analyst'),
+          appBar: softAppBar(context, 'Become a verified source'),
           body: ContentColumn(
             child: ListView(
               padding: const EdgeInsets.fromLTRB(0, 12, 0, 40),
@@ -101,7 +101,7 @@ class _ApplyOsintPageState extends State<ApplyOsintPage> {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(6, 0, 6, 22),
                     child: Text(
-                      'Analysts publish intel that clusters into stories. Tell us about your work.',
+                      'Verified sources publish intel that clusters into stories. Tell us about your work.',
                       style: inter(15, color: muted, height: 1.45),
                     ),
                   ),
@@ -121,7 +121,7 @@ class _ApplyOsintPageState extends State<ApplyOsintPage> {
                       hint: 'https://',
                       keyboardType: TextInputType.url),
                   SoftField(
-                      label: 'Why do you want to be an analyst?',
+                      label: 'Why do you want to be a verified source?',
                       controller: _why,
                       hint: 'A few lines about your experience',
                       maxLines: 4),
@@ -132,16 +132,16 @@ class _ApplyOsintPageState extends State<ApplyOsintPage> {
                       loading: sending),
                 ],
                 const SizedBox(height: 28),
-                Text('Are you a journalist?',
+                Text('Are you an organization?',
                     textAlign: TextAlign.center,
                     style: inter(15, weight: FontWeight.w600)),
                 const SizedBox(height: 4),
-                Text('Reporters write long articles and go live with their sources.',
+                Text('Organizations write long articles and go live with their sources.',
                     textAlign: TextAlign.center,
                     style: inter(14, color: muted, height: 1.4)),
                 TextButton(
                   onPressed: () => ReporterBadgeSheet.show(context),
-                  child: const Text('Request the Reporter badge'),
+                  child: const Text('Request the Organization badge'),
                 ),
               ],
             ),

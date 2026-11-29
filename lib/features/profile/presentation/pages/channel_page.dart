@@ -27,7 +27,7 @@ import '../widgets/profile_header.dart';
 import '../widgets/profile_ui.dart';
 import 'profile_page.dart';
 
-/// "OSINT analyst · Follows you": the line under someone else's name.
+/// "Verified source · Follows you": the line under someone else's name.
 String channelSubtitle(Profile profile, {required bool followsYou}) => [
       profile.role.displayName,
       if (followsYou) 'Follows you',

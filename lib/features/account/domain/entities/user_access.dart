@@ -11,8 +11,8 @@ enum AppRole {
   superAdmin('super_admin', 'SUPER ADMIN'),
   admin('admin', 'ADMIN'),
   moderator('moderator', 'MODERATOR'),
-  osint('osint', 'OSINT ANALYST'),
-  reporter('reporter', 'REPORTER'),
+  osint('osint', 'VERIFIED SOURCE'),
+  reporter('reporter', 'ORGANIZATION'),
 
   /// Holds a piece of the governance key (migration 23). Super admins and
   /// app admins only; named by an app admin.
@@ -48,8 +48,8 @@ enum AppRole {
         AppRole.superAdmin => 'Super admin',
         AppRole.admin => 'Admin',
         AppRole.moderator => 'Moderator',
-        AppRole.osint => 'OSINT analyst',
-        AppRole.reporter => 'Reporter',
+        AppRole.osint => 'Verified source',
+        AppRole.reporter => 'Organization',
         AppRole.chatEncryptor => 'Key holder',
       };
 
@@ -61,7 +61,7 @@ enum SanctionKind {
   warning('warning', 'WARNING'),
   suspension('suspension', 'SUSPENSION'),
   ban('ban', 'BAN'),
-  osintRevoked('osint_revoked', 'OSINT REVOKED');
+  osintRevoked('osint_revoked', 'VERIFIED SOURCE REVOKED');
 
   const SanctionKind(this.value, this.label);
 
