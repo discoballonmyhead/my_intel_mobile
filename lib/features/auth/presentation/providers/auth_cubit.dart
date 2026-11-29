@@ -111,6 +111,7 @@ class AuthCubit extends Cubit<AuthState> {
     required String password,
     required String username,
     UserRole role = UserRole.public,
+    Map<String, String> details = const {},
   }) async {
     emit(state.copyWith(isLoading: true, clearFailure: true));
 
@@ -119,6 +120,7 @@ class AuthCubit extends Cubit<AuthState> {
       password: password,
       username: username,
       role: role,
+      details: details,
     ));
 
     return result.fold(

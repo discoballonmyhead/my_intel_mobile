@@ -36,11 +36,8 @@ class AuthStatusBar extends StatelessWidget {
         _BlinkingDot(color: dotColor ?? palette.accent),
         const SizedBox(width: 7),
         Text(label,
-            style: AppTypography.mono(
-                size: 9,
-                weight: FontWeight.w700,
-                color: palette.muted,
-                letterSpacing: 1.8)),
+            style: AppTypography.label(
+                size: 9, weight: FontWeight.w700, color: palette.muted)),
       ],
     );
 
@@ -245,8 +242,8 @@ class AuthPrimaryButton extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(label,
-                      style: AppTypography.mono(
-                          size: 13, weight: FontWeight.w800, letterSpacing: 2)),
+                      style: AppTypography.label(
+                          size: 13, weight: FontWeight.w600)),
                   const SizedBox(width: 10),
                   const Icon(Icons.arrow_forward_rounded, size: 17),
                 ],
@@ -348,18 +345,19 @@ class RolePicker extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('JOIN AS',
-            style: AppTypography.mono(
-                size: 9,
-                weight: FontWeight.w700,
-                color: palette.muted,
-                letterSpacing: 1.8)),
+        Text('Join as',
+            style: AppTypography.label(
+                size: 9, weight: FontWeight.w700, color: palette.muted)),
         const SizedBox(height: 6),
-        Row(
+        // Both cards take the height of the taller one, so a longer
+        // description doesn't make one card bigger than the other.
+        IntrinsicHeight(
+            child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(
               child: _RoleCard(
-                title: 'Member',
+                title: 'Individual',
                 description: 'Follow, react and discuss intel',
                 icon: Icons.visibility_outlined,
                 selected: value == UserRole.public,
@@ -369,7 +367,7 @@ class RolePicker extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: _RoleCard(
-                title: 'Reporter',
+                title: 'Organization',
                 description: 'Verified by our team',
                 icon: Icons.edit_outlined,
                 selected: value == UserRole.reporter,
@@ -377,7 +375,7 @@ class RolePicker extends StatelessWidget {
               ),
             ),
           ],
-        ),
+        )),
       ],
     );
   }
@@ -416,6 +414,7 @@ class _RoleCard extends StatelessWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           constraints: const BoxConstraints(minHeight: 60),
+          alignment: Alignment.centerLeft,
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
             color: selected ? surface : surface.withValues(alpha: 0.7),
@@ -615,11 +614,11 @@ class _RecoveryStageState extends State<RecoveryStage>
                   ),
                   const SizedBox(height: 12),
                   Text(widget.caption,
-                      style: AppTypography.mono(
-                          size: 8,
-                          weight: FontWeight.w700,
-                          color: palette.muted,
-                          letterSpacing: 1.5)),
+                      style: AppTypography.label(
+                        size: 8,
+                        weight: FontWeight.w700,
+                        color: palette.muted,
+                      )),
                 ],
               ),
             ),

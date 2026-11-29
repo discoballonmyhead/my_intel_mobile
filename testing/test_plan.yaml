@@ -22,7 +22,7 @@
 # Never commit real credentials.
 
 version: 1
-updated: 2026-10-15
+updated: 2026-11-29
 app_id: app.statelesslabs.mintelspace
 account_under_test: Member (role `public`)
 figma: https://www.figma.com/design/WP6nNlcCOArlyy6eCljBWi
@@ -39,13 +39,13 @@ features:
         title: Sign in screen shows its fields and actions
         steps: [Open the app signed out]
         expected:
-          - Email and Password fields, "Forgot password?" and the SIGN IN button are visible
+          - Email and Password fields, "Forgot password?" and the Sign in button are visible
           - The switch shows "Sign in" selected and "Create account"
           - Switch labels use Inter, not SF Pro
         automation: .maestro/auth/sign_in_screen.yaml
       - id: auth.sign_in.wrong_password
         title: Wrong password shows the error banner
-        steps: [Enter a valid email and a wrong password, Tap SIGN IN]
+        steps: [Enter a valid email and a wrong password, Tap Sign in]
         expected: ['Banner reads "That email and password do not match an account."']
         automation: .maestro/auth/wrong_password.yaml
       - id: auth.sign_in.error_cleared
@@ -58,7 +58,7 @@ features:
         note: Needs the router fix in lib/core/router/app_router.dart, which is not committed yet.
       - id: auth.sign_in.success
         title: Valid credentials open the Feed
-        steps: [Enter valid credentials, Tap SIGN IN]
+        steps: [Enter valid credentials, Tap Sign in]
         expected: [The Feed tab opens]
         automation: .maestro/subflows/login.yaml
 
@@ -68,24 +68,52 @@ features:
     status: ready
     cases:
       - id: auth.create_account.member
-        title: Member is the default role
+        title: Individual is the default role
         steps:
           - 'Tap "Create account"'
         expected:
-          - Member card is selected
-          - Button reads "JOIN AS MEMBER"
+          - Individual card is selected
           - Username, Email and Password (8+ characters) fields are shown
+          - Button reads "Continue"
         automation: .maestro/auth/create_account_roles.yaml
       - id: auth.create_account.reporter
-        title: Picking Reporter changes the button
-        steps: [Tap the Reporter card]
+        title: Picking Organization asks for a work email
+        steps: [Tap the Organization card]
         expected:
-          - 'Button reads "JOIN AS REPORTER"'
+          - The email field reads "Work email"
+          - The two role cards are the same height
         automation: .maestro/auth/create_account_roles.yaml
+      - id: auth.create_account.step2_individual
+        title: Step 2 for an Individual
+        steps: [Fill step 1 with valid values, Tap Continue]
+        expected:
+          - A sheet rises from the bottom over a dimmed step 1, titled "About you"
+          - Full name, country code + Phone number, Country / region, and Date of birth (all required)
+          - Button reads "Join as individual"
+          - Tapping it with empty fields shows "Enter your full name", "Enter a valid phone number", "Choose a country" and "Choose your date of birth"
+          - Swiping the sheet down (or tapping the dimmed area) returns to step 1 with the fields still filled
+        automation: .maestro/auth/sign_up_step2.yaml
+      - id: auth.create_account.step2_org
+        title: Step 2 for an Organization
+        steps: [Pick Organization, fill step 1, Tap Continue]
+        expected:
+          - 'The sheet is titled "About your organization"'
+          - Organization name, Organization type (drop-down), Website, Country / region, Your name, Your role
+          - Organization type lists News outlet, NGO, Research, Government, Other
+          - Button reads "Request organization access"
+        automation: .maestro/auth/sign_up_step2.yaml
+      - id: auth.create_account.pickers
+        title: Country and phone code pickers
+        steps: [On step 2, tap Country / region, search "ind", pick India; tap the country code]
+        expected:
+          - The list filters as you type and shows flags
+          - The phone code list also shows +codes; the field shows 🇮🇳 +91
+          - Date of birth opens a date picker and is required
+        automation: manual
       - id: auth.create_account.verify_email
         title: Sign-up leads to Verify email
-        steps: [Fill all fields with a new email, Tap JOIN AS MEMBER]
-        expected: [Verify email screen shows the address and BACK TO SIGN IN]
+        steps: [Fill both steps with a new email, Tap Join as individual]
+        expected: [Verify email screen shows the address and Back to sign in]
         automation: manual
         note: Creates a real account, so it stays manual.
 
@@ -98,18 +126,18 @@ features:
         title: Forgot password screen
         steps:
           - 'Tap "Forgot password?"'
-        expected: ['"Forgot your password?", the Email field and SEND RESET LINK are shown', '"Back to sign in" returns to Sign in']
+        expected: ['"Forgot your password?", the Email field and Send reset link are shown', '"Back to sign in" returns to Sign in']
         automation: .maestro/auth/forgot_password.yaml
       - id: auth.recovery.link_sent
         title: Link sent, with resend timer
-        steps: [Enter an email, Tap SEND RESET LINK]
+        steps: [Enter an email, Tap Send reset link]
         expected: ['"Check your inbox" is shown', '"Resend in 0:30" counts down, then "Resend link"']
         automation: manual
         note: Sends a real email.
       - id: auth.recovery.reset
         title: Set a new password
         steps: [Open the reset link from the email]
-        expected: [UPDATE PASSWORD stays disabled until both fields match and have 8+ characters]
+        expected: [Update password stays disabled until both fields match and have 8+ characters]
         automation: manual
 
   # ── App-wide ───────────────────────────────────────────────────────────────
@@ -130,6 +158,22 @@ features:
         steps: [Switch to dark, look at the bottom tab bar]
         expected: [Unselected tab icons and labels are white; in light mode they stay grey]
         automation: manual
+      - id: app.theme.tab_labels
+        title: Bottom bar labels use the post font
+        steps: [Look at the words under the bottom bar icons, in light and dark]
+        expected:
+          - Labels are in Inter (same font as posts), 12pt, not the coding font; icons are 24pt
+          - The tab you're on is red and slightly bolder than the others
+          - "Messages" fits in its tab without touching the edges
+        automation: manual
+      - id: app.theme.one_font
+        title: No coding-style font anywhere
+        steps: [Open Sign in, Intel, a post's comments, Search and Settings]
+        expected:
+          - All text is Inter; nothing is in the old monospace "code" font
+          - Labels read in normal case ("3 comments", "View 2 replies", "Sign in"); short tags like BREAKING and role badges stay in capitals
+          - Only the encryption safety numbers in Messages use a monospace font
+        automation: manual
 
   # ── Feed tab (Figma 3.3 dark, 3.4 light) ──────────────────────────────────
   - id: feed.list
@@ -149,7 +193,7 @@ features:
         steps: [Open the Feed on a slow connection, then with no connection]
         expected:
           - 'Skeleton rows while loading'
-          - '"No internet connection." with RETRY when offline'
+          - '"No internet connection." with Retry when offline'
         automation: manual
       - id: feed.list.new_posts_pill
         title: New posts pill
@@ -188,7 +232,7 @@ features:
         automation: .maestro/feed/report_sheet.yaml
       - id: feed.post_actions.report
         title: Report a post
-        steps: [Report post → pick a reason → SUBMIT REPORT]
+        steps: [Report post → pick a reason → Submit report]
         expected: ['"Other" requires details', '"Thanks for letting us know" after submitting']
         automation: .maestro/feed/report_sheet.yaml
         note: The flow opens the sheet and picks a reason but does not submit.
@@ -203,7 +247,7 @@ features:
         steps:
           - 'Tap search'
           - 'Type "elsa"'
-        expected: [PEOPLE and STORIES sections with counts]
+        expected: [People and Stories sections with counts]
         automation: manual
       - id: feed.search.no_results
         title: No matches
@@ -272,7 +316,7 @@ features:
         title: Confirmation before posting News
         steps: [With News on, tap Post]
         expected:
-          - '"POST AS NEWS?" dialog with a red "Post as news" button and Cancel'
+          - '"Post as news?" dialog with a red "Post as news" button and Cancel'
           - 'Cancel returns to the composer'
         automation: .maestro/composer/news_confirm.yaml
 
@@ -448,7 +492,7 @@ features:
         steps: [Open the Profile tab]
         expected:
           - Initial on a soft red halo, username, "N followers · N following · N aura", Edit profile
-          - No "Member since", no channel link, no analyst link on the profile
+          - No "Member since", no channel link, no verified source link on the profile
         automation: .maestro/profile/tabs.yaml
       - id: profile.page.tabs
         title: Posts and Saved look like the Feed
@@ -521,8 +565,8 @@ features:
         title: Open someone else's profile
         steps: [Tap a name on a Feed post, comment, story source, Followers list, Search result or in Messages]
         expected:
-          - The same halo header as your profile, with "OSINT analyst · Follows you" under the name
-          - 128 followers · 64 following · 320 aura (cred for analysts); followers and following open their lists
+          - The same halo header as your profile, with "Verified source · Follows you" under the name
+          - 128 followers · 64 following · 320 aura (cred for verified sources); followers and following open their lists
           - Follow (red) and ✉ Message; Message opens your chat with them
           - Their posts look like the Feed (photos, like, reply, repost, save); "No posts yet" when there are none
           - Tapping your own name opens your Profile tab instead
@@ -559,7 +603,7 @@ features:
       - id: settings.list
         title: Settings list
         expected:
-          - '"Become an OSINT analyst" card with Apply → on top (or the application state)'
+          - '"Become a verified source" card with Apply → on top (or the application state)'
           - Appearance, Account, Support, Sign out, Delete account
         automation: .maestro/profile/settings_pages.yaml
       - id: settings.appearance

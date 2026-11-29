@@ -1,0 +1,43 @@
+# test_plan: auth.create_account.step2_individual, auth.create_account.step2_org
+# Opens the step 2 sheet for both roles without creating an account.
+appId: ${APP_ID || "app.statelesslabs.mintelspace"}
+tags: [auth]
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Sign in"
+    timeout: 15000
+- tapOn: "Create account"
+- tapOn: "Username"
+- inputText: "maestro_step2"
+- tapOn: "Email"
+- inputText: "maestro.step2@example.com"
+- tapOn: "Password \\(8\\+ characters\\)"
+- inputText: "not-a-real-pass-123"
+- hideKeyboard
+- tapOn: "Continue"
+# Individual
+- assertVisible: "About you"
+- assertVisible: "Full name"
+- assertVisible: "Phone number"
+- assertVisible: "Country / region"
+- assertVisible: "Date of birth"
+- tapOn: "Join as individual"
+- assertVisible: "Enter your full name"
+- assertVisible: "Choose a country"
+- assertVisible: "Choose your date of birth"
+# Swipe the sheet down to go back to step 1
+- swipe:
+    start: "50%, 25%"
+    end: "50%, 95%"
+# Organization
+- tapOn: "Organization.*"
+- tapOn: "Continue"
+- assertVisible: "About your organization"
+- assertVisible: "Organization name"
+- assertVisible: "Organization type"
+- assertVisible: "Website"
+- assertVisible: "Your name"
+- assertVisible: "Your role \\(e.g. Editor\\)"
+- assertVisible: "Request organization access"

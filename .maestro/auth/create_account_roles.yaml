@@ -5,13 +5,14 @@ tags: [auth]
 - launchApp:
     clearState: true
 - extendedWaitUntil:
-    visible: "SIGN IN"
+    visible: "Sign in"
     timeout: 15000
 - tapOn: "Create account"
-- assertVisible: "JOIN AS MEMBER"
+- assertVisible: "Continue"
 - assertVisible: "Username"
+- assertVisible: "Email"
 - assertVisible: "Password \\(8\\+ characters\\)"
-- tapOn: "Reporter.*"
-- assertVisible: "JOIN AS REPORTER"
-- tapOn: "Member.*"
-- assertVisible: "JOIN AS MEMBER"
+- tapOn: "Organization.*"
+- assertVisible: "Work email"
+- tapOn: "Individual.*"
+- assertVisible: "Email"

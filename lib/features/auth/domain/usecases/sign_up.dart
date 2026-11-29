@@ -11,12 +11,32 @@ class SignUpParams {
     required this.password,
     required this.username,
     this.role = UserRole.public,
+    this.details = const {},
   });
 
   final String email;
   final String password;
   final String username;
   final UserRole role;
+
+  /// Step 2 of Create account (full name, phone, country, organization…),
+  /// keyed by the names in [SignUpDetails]. Saved with the account's sign-up
+  /// metadata; empty values are dropped.
+  final Map<String, String> details;
+}
+
+/// Keys for [SignUpParams.details]. The server reads these from the sign-up
+/// metadata, so keep them in sync with the backend.
+abstract final class SignUpDetails {
+  static const fullName = 'full_name';
+  static const phone = 'phone';
+  static const country = 'country';
+  static const birthDate = 'birth_date';
+  static const orgName = 'org_name';
+  static const orgType = 'org_type';
+  static const website = 'website';
+  static const contactName = 'contact_name';
+  static const contactRole = 'contact_role';
 }
 
 /// Validation lives here, not in the widget, so the same rules apply whatever
@@ -59,6 +79,10 @@ class SignUp implements UseCase<SignUpResult, SignUpParams> {
       password: params.password,
       username: username,
       role: role,
+      details: {
+        for (final e in params.details.entries)
+          if (e.value.trim().isNotEmpty) e.key: e.value.trim(),
+      },
     );
   }
 }

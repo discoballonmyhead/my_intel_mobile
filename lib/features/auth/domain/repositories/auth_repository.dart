@@ -26,6 +26,7 @@ abstract interface class AuthRepository {
     required String password,
     required String username,
     UserRole role = UserRole.public,
+    Map<String, String> details = const {},
   });
 
   Future<Result<void>> signOut();

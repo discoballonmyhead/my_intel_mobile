@@ -9,6 +9,7 @@ import '../providers/auth_cubit.dart';
 import '../widgets/auth_scaffold.dart';
 import '../widgets/auth_widgets.dart';
 import '../widgets/falling_reports.dart';
+import '../widgets/sign_up_details_sheet.dart';
 
 /// Sign in and Create account on one screen, switched by the pill at the top
 /// of the form. `/login` opens on Sign in, `/register` on Create account.
@@ -56,13 +57,20 @@ class _AuthPageState extends State<AuthPage> {
       return;
     }
 
-    final ok = await auth.signUp(
+    // Step 2 rises as a sheet over step 1; it creates the account.
+    auth.clearError();
+    final created = await SignUpDetailsSheet.show(
+      context,
       email: _email.text,
       password: _password.text,
       username: _username.text,
       role: _role,
     );
-    if (!ok || !mounted) return;
+    if (!mounted) return;
+    if (created != true) {
+      auth.clearError(); // swiped away: don't leave step 2's error on step 1
+      return;
+    }
     if (auth.state.needsEmailConfirmation) {
       context.go(
           '${AppRoutes.verifyEmail}?email=${Uri.encodeComponent(_email.text.trim())}');
@@ -79,7 +87,7 @@ class _AuthPageState extends State<AuthPage> {
       builder: (context, state) {
         return AuthScaffold(
           topBar: AuthStatusBar(
-            label: 'INCOMING REPORTS',
+            label: 'Incoming reports',
             trailing: Row(
               children: [
                 for (final c in [
@@ -129,7 +137,9 @@ class _AuthPageState extends State<AuthPage> {
                   ],
                   AuthField(
                     controller: _email,
-                    hint: 'Email',
+                    hint: _signUp && _role == UserRole.reporter
+                        ? 'Work email'
+                        : 'Email',
                     icon: Icons.mail_outline_rounded,
                     keyboardType: TextInputType.emailAddress,
                     textInputAction: TextInputAction.next,
@@ -175,11 +185,7 @@ class _AuthPageState extends State<AuthPage> {
                   else
                     const SizedBox(height: 14),
                   AuthPrimaryButton(
-                    label: !_signUp
-                        ? 'SIGN IN'
-                        : _role == UserRole.reporter
-                            ? 'REQUEST REPORTER ACCESS'
-                            : 'JOIN AS MEMBER',
+                    label: _signUp ? 'Continue' : 'Sign in',
                     loading: state.isLoading,
                     onPressed: _submit,
                   ),
