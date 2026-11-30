@@ -492,6 +492,8 @@ class _FilterChips extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               child: Text(
                 label,
+                textAlign: TextAlign.center,
+                maxLines: 1,
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
@@ -511,13 +513,14 @@ class _FilterChips extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: palette.border)),
       ),
+      // The three share the row equally, lined up with the posts' margins.
       child: Row(
         children: [
-          chip(_FeedFilter.all, 'All'),
+          Expanded(child: chip(_FeedFilter.all, 'All')),
           const SizedBox(width: 8),
-          chip(_FeedFilter.following, 'Following'),
+          Expanded(child: chip(_FeedFilter.following, 'Following')),
           const SizedBox(width: 8),
-          chip(_FeedFilter.news, 'News'),
+          Expanded(child: chip(_FeedFilter.news, 'News')),
         ],
       ),
     );
