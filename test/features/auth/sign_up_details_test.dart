@@ -59,10 +59,13 @@ void main() {
         details: {
           SignUpDetails.orgName: 'Daily News',
           SignUpDetails.orgType: 'News outlet',
+          SignUpDetails.phone: '+447700900123',
         },
       ));
       expect(repo.role, UserRole.reporter);
       expect(repo.details?[SignUpDetails.orgType], 'News outlet');
+      // The contact person's phone uses the same key as an individual's.
+      expect(repo.details?[SignUpDetails.phone], '+447700900123');
     });
   });
 

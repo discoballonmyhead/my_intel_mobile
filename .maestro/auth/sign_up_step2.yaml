@@ -40,4 +40,8 @@ tags: [auth]
 - assertVisible: "Website"
 - assertVisible: "Your name"
 - assertVisible: "Your role \\(e.g. Editor\\)"
+- scrollUntilVisible:
+    element: "Phone number"
+    direction: DOWN
+- assertVisible: "Phone number"
 - assertVisible: "Request organization access"

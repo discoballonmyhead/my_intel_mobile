@@ -101,6 +101,8 @@ class _SignUpDetailsSheetState extends State<SignUpDetailsSheet> {
   }
 
   Map<String, String> _details() {
+    final digits = _phone.text.replaceAll(RegExp(r'\D'), '');
+    final phone = '+${_dial.dial}$digits';
     if (_isOrg) {
       return {
         SignUpDetails.orgName: _orgName.text,
@@ -109,12 +111,12 @@ class _SignUpDetailsSheetState extends State<SignUpDetailsSheet> {
         SignUpDetails.country: _country?.code ?? '',
         SignUpDetails.contactName: _contactName.text,
         SignUpDetails.contactRole: _contactRole.text,
+        SignUpDetails.phone: phone,
       };
     }
-    final digits = _phone.text.replaceAll(RegExp(r'\D'), '');
     return {
       SignUpDetails.fullName: _fullName.text,
-      SignUpDetails.phone: '+${_dial.dial}$digits',
+      SignUpDetails.phone: phone,
       SignUpDetails.country: _country?.code ?? '',
       SignUpDetails.birthDate:
           _birthDate == null ? '' : DateFormat('yyyy-MM-dd').format(_birthDate!),
@@ -232,36 +234,7 @@ class _SignUpDetailsSheetState extends State<SignUpDetailsSheet> {
           validator: (v) => _required(v, 'Enter your full name'),
         ),
         const SizedBox(height: 10),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(
-              width: 112,
-              child: _PickerField(
-                text: '${_dial.flag} +${_dial.dial}',
-                onTap: _pickDial,
-                semanticsLabel: 'Country code, ${_dial.name} +${_dial.dial}',
-              ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: AuthField(
-                controller: _phone,
-                hint: 'Phone number',
-                icon: Icons.call_outlined,
-                keyboardType: TextInputType.phone,
-                textInputAction: TextInputAction.next,
-                autofillHints: const [AutofillHints.telephoneNumberNational],
-                validator: (v) {
-                  final digits = (v ?? '').replaceAll(RegExp(r'\D'), '');
-                  return digits.length >= 6 && digits.length <= 15
-                      ? null
-                      : 'Enter a valid phone number';
-                },
-              ),
-            ),
-          ],
-        ),
+        _phoneRow(),
         const SizedBox(height: 10),
         _countryField(),
         const SizedBox(height: 10),
@@ -329,18 +302,54 @@ class _SignUpDetailsSheetState extends State<SignUpDetailsSheet> {
           controller: _contactRole,
           hint: 'Your role (e.g. Editor)',
           icon: Icons.work_outline_rounded,
-          textInputAction: TextInputAction.done,
+          textInputAction: TextInputAction.next,
           autofillHints: const [AutofillHints.jobTitle],
           validator: (v) => _required(v, 'Enter your role'),
         ),
+        const SizedBox(height: 10),
+        _phoneRow(),
       ];
+
+  /// Country code + phone number. Individuals give their own number;
+  /// organizations the contact person's.
+  Widget _phoneRow() => Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 112,
+            child: _PickerField(
+              text: '${_dial.flag} +${_dial.dial}',
+              onTap: _pickDial,
+              semanticsLabel: 'Country code, ${_dial.name} +${_dial.dial}',
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: AuthField(
+              controller: _phone,
+              hint: 'Phone number',
+              icon: Icons.call_outlined,
+              keyboardType: TextInputType.phone,
+              textInputAction: TextInputAction.next,
+              autofillHints: const [AutofillHints.telephoneNumberNational],
+              validator: (v) {
+                final digits = (v ?? '').replaceAll(RegExp(r'\D'), '');
+                return digits.length >= 6 && digits.length <= 15
+                    ? null
+                    : 'Enter a valid phone number';
+              },
+            ),
+          ),
+        ],
+      );
 
   Widget _countryField() => FormField<Country>(
         validator: (_) => _country == null ? 'Choose a country' : null,
         builder: (field) => _PickerField(
           icon: Icons.public_outlined,
           hint: 'Country / region',
-          text: _country == null ? null : '${_country!.flag}  ${_country!.name}',
+          text:
+              _country == null ? null : '${_country!.flag}  ${_country!.name}',
           errorText: field.errorText,
           onTap: () async {
             await _pickCountry();
@@ -397,10 +406,12 @@ class _PickerField extends StatelessWidget {
             fillColor: Theme.of(context).colorScheme.surface,
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
-            prefixIcon:
-                icon == null ? null : Icon(icon, size: 18, color: palette.muted),
+            prefixIcon: icon == null
+                ? null
+                : Icon(icon, size: 18, color: palette.muted),
             suffixIcon: showChevron
-                ? Icon(Icons.expand_more_rounded, size: 20, color: palette.muted)
+                ? Icon(Icons.expand_more_rounded,
+                    size: 20, color: palette.muted)
                 : null,
             border: border(palette.border),
             enabledBorder: border(palette.border),

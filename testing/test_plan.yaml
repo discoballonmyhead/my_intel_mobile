@@ -98,7 +98,8 @@ features:
         steps: [Pick Organization, fill step 1, Tap Continue]
         expected:
           - 'The sheet is titled "About your organization"'
-          - Organization name, Organization type (drop-down), Website, Country / region, Your name, Your role
+          - Organization name, Organization type (drop-down), Website, Country / region, Your name, Your role, then country code + Phone number
+          - The phone number is required and checked like an individual's (6–15 digits)
           - Organization type lists News outlet, NGO, Research, Government, Other
           - Button reads "Request organization access"
         automation: .maestro/auth/sign_up_step2.yaml
