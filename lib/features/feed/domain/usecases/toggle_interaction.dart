@@ -33,8 +33,12 @@ class ToggleRepost implements UseCase<Post, ToggleRepostParams> {
   final PostRepository _repository;
 
   @override
-  Future<Result<Post>> call(ToggleRepostParams params) =>
-      _repository.toggleRepost(params.post, quote: params.quote);
+  Future<Result<Post>> call(ToggleRepostParams params) {
+    // An empty comment from the Repost screen is a plain repost.
+    final quote = params.quote?.trim();
+    return _repository.toggleRepost(params.post,
+        quote: quote == null || quote.isEmpty ? null : quote);
+  }
 }
 
 class VotePollParams {

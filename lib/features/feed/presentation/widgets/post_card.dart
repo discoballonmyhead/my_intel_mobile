@@ -83,9 +83,7 @@ class PostCard extends StatelessWidget {
     final repost = item is RepostedPost ? item as RepostedPost : null;
     final content = switch (repost) {
       null => _original(context, palette, onSurface),
-      _ when repost.hasQuote =>
-        _withComment(context, repost, palette, onSurface),
-      _ => _repost(context, repost, palette, onSurface),
+      _ => _reposted(context, repost, palette, onSurface),
     };
 
     return InkWell(
@@ -157,25 +155,11 @@ class PostCard extends StatelessWidget {
     );
   }
 
-  /// A plain repost: a small "🔁 name reposted" line above the original.
-  Widget _repost(BuildContext context, RepostedPost repost, AppPalette palette,
-      Color onSurface) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _RepostedBy(
-          label: _repostLabel(repost),
-          reposter: repost.reposter,
-          onAuthorTap: onAuthorTap,
-        ),
-        _original(context, palette, onSurface, top: 4),
-      ],
-    );
-  }
-
-  /// A repost with a comment: the reposter's words, the original post in a
-  /// soft card under them, and the actions for the original.
-  Widget _withComment(BuildContext context, RepostedPost repost,
+  /// A repost, with or without a comment: the reposter on top ("name
+  /// reposted 🔁" when there's no comment), their words if any, the original
+  /// post in a soft card, and the actions for the original. Both kinds look
+  /// the same so they never read as two different features.
+  Widget _reposted(BuildContext context, RepostedPost repost,
       AppPalette palette, Color onSurface) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 14, 8, 4),
@@ -193,6 +177,7 @@ class PostCard extends StatelessWidget {
                   time: repost.repostedAt,
                   onAuthorTap: onAuthorTap,
                   onMore: onMore,
+                  repostLabel: repost.hasQuote ? null : 'reposted',
                 ),
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
@@ -200,8 +185,12 @@ class PostCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const SizedBox(height: 4),
-                      Text(repost.quote!.trim(), style: _bodyStyle(onSurface)),
-                      const SizedBox(height: 10),
+                      if (repost.hasQuote) ...[
+                        Text(repost.quote!.trim(),
+                            style: _bodyStyle(onSurface)),
+                        const SizedBox(height: 10),
+                      ] else
+                        const SizedBox(height: 2),
                       DecoratedBox(
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(16),
@@ -239,14 +228,6 @@ class PostCard extends StatelessWidget {
       post.postType == 'news' &&
       DateTime.now().toUtc().difference(post.createdAt.toUtc()) <
           newsBadgeWindow;
-
-  String _repostLabel(RepostedPost repost) {
-    final reposter = repost.reposter;
-    if (reposter != null && myUserId != null && reposter.id == myUserId) {
-      return 'You reposted';
-    }
-    return '${reposter?.username ?? 'Someone'} reposted';
-  }
 
   /// Review notes, text, photos / files / poll and the region · tag line.
   Widget _postBody(BuildContext context, AppPalette palette, Color onSurface) {
@@ -297,46 +278,6 @@ class _Avatar extends StatelessWidget {
           ? null
           : () => onAuthorTap!(p.username),
       child: UserAvatar(name: p?.username, radius: 20),
-    );
-  }
-}
-
-/// "🔁 name reposted", lined up with the post's text.
-class _RepostedBy extends StatelessWidget {
-  const _RepostedBy({required this.label, this.reposter, this.onAuthorTap});
-
-  final String label;
-  final Profile? reposter;
-  final ValueChanged<String>? onAuthorTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = context.palette;
-    final r = reposter;
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: r == null || onAuthorTap == null
-          ? null
-          : () => onAuthorTap!(r.username),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(36, 10, 16, 0),
-        child: Row(
-          children: [
-            Icon(Icons.repeat_rounded, size: 15, color: palette.muted),
-            const SizedBox(width: 6),
-            Flexible(
-              child: Text(
-                label,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: palette.muted),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
@@ -500,70 +441,46 @@ class QuotedPostPreview extends StatelessWidget {
   }
 }
 
-enum _RepostChoice { repost, quote, undo }
-
-/// Small menu under the 🔁 button: Repost / Repost with a comment, or Undo
-/// repost for something you already reposted.
-Future<void> _showRepostMenu(BuildContext buttonContext, Post post,
-    VoidCallback onRepost, VoidCallback onQuote) async {
-  final palette = buttonContext.palette;
-  final onSurface = Theme.of(buttonContext).colorScheme.onSurface;
-  final box = buttonContext.findRenderObject()! as RenderBox;
-  final overlay =
-      Overlay.of(buttonContext).context.findRenderObject()! as RenderBox;
-  final topLeft =
-      box.localToGlobal(Offset(0, box.size.height), ancestor: overlay);
-  // A fixed-width menu just under the button, kept inside the screen.
-  const menuWidth = 244.0;
-  final left = (topLeft.dx - 8).clamp(8.0, overlay.size.width - menuWidth - 8);
-  final position = RelativeRect.fromLTRB(left, topLeft.dy,
-      overlay.size.width - left - menuWidth, overlay.size.height - topLeft.dy);
-  PopupMenuItem<_RepostChoice> item(
-          _RepostChoice value, IconData icon, Color iconColor, String label,
-          [Color? labelColor]) =>
-      PopupMenuItem(
-        value: value,
-        height: 50,
-        child: Row(
+/// Tapping 🔁 on something you already reposted: a small sheet to take it
+/// back, so a repost is never one accidental tap away from being undone.
+Future<void> _showUndoRepost(BuildContext context, VoidCallback onUndo) async {
+  final palette = context.palette;
+  final undo = await showModalBottomSheet<bool>(
+    context: context,
+    showDragHandle: true,
+    useSafeArea: true,
+    builder: (sheetContext) => SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 20, color: iconColor),
-            const SizedBox(width: 12),
-            Text(label,
-                style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w500,
-                    color: labelColor ?? onSurface)),
+            Text('You reposted this',
+                style: Theme.of(sheetContext).textTheme.titleMedium),
+            const SizedBox(height: 8),
+            ListTile(
+              leading: Icon(Icons.undo_rounded, color: palette.accent),
+              title: Text('Undo repost',
+                  style: TextStyle(
+                      color: palette.accent, fontWeight: FontWeight.w600)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12)),
+              onTap: () => Navigator.of(sheetContext).pop(true),
+            ),
+            ListTile(
+              leading: const Icon(Icons.close_rounded),
+              title: const Text('Cancel'),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12)),
+              onTap: () => Navigator.of(sheetContext).pop(false),
+            ),
           ],
         ),
-      );
-
-  final choice = await showMenu<_RepostChoice>(
-    context: buttonContext,
-    position: position,
-    constraints: const BoxConstraints.tightFor(width: menuWidth),
-    color: Theme.of(buttonContext).colorScheme.surface,
-    elevation: 8,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-    items: post.reposted
-        ? [
-            item(_RepostChoice.undo, Icons.repeat_rounded, palette.accent,
-                'Undo repost', palette.accent)
-          ]
-        : [
-            item(_RepostChoice.repost, Icons.repeat_rounded, palette.verified,
-                'Repost'),
-            item(_RepostChoice.quote, Icons.edit_note_rounded, onSurface,
-                'Repost with a comment'),
-          ],
+      ),
+    ),
   );
-  switch (choice) {
-    case _RepostChoice.repost || _RepostChoice.undo:
-      onRepost();
-    case _RepostChoice.quote:
-      onQuote();
-    case null:
-      break;
-  }
+  if (undo == true) onUndo();
 }
 
 /// Bold name, role icon, NEWS mark and time; the ⋯ menu on the right.
@@ -575,7 +492,11 @@ class _Header extends StatelessWidget {
     this.isNews = false,
     this.onAuthorTap,
     this.onMore,
+    this.repostLabel,
   });
+
+  /// "reposted" plus a 🔁 after the name, for a plain repost.
+  final String? repostLabel;
 
   final Profile? author;
   final DateTime time;
@@ -628,6 +549,13 @@ class _Header extends StatelessWidget {
                           fontSize: 15, fontWeight: FontWeight.w700),
                     ),
                   ),
+                  if (repostLabel != null) ...[
+                    const SizedBox(width: 5),
+                    Text(repostLabel!,
+                        style: TextStyle(fontSize: 13, color: palette.muted)),
+                    const SizedBox(width: 3),
+                    Icon(Icons.repeat_rounded, size: 14, color: palette.muted),
+                  ],
                   if (a != null) ...[
                     const SizedBox(width: 4),
                     RoleBadge(role: a.role, compact: true),
@@ -745,20 +673,19 @@ class _ActionBar extends StatelessWidget {
               count: post.replyCount,
               onTap: onComment,
             ),
-            Builder(
-              builder: (buttonContext) => _ActionButton(
-                icon: Icons.repeat_rounded,
-                tooltip: post.reposted ? 'Undo repost' : 'Repost',
-                count: post.repostCount,
-                active: post.reposted,
-                activeColor: palette.verified,
-                onTap: onRepost == null
-                    ? null
-                    : onQuote == null
-                        ? onRepost
-                        : () => _showRepostMenu(
-                            buttonContext, post, onRepost!, onQuote!),
-              ),
+            // One 🔁 button: it opens the Repost screen (comment optional),
+            // or, on something you already reposted, the Undo sheet.
+            _ActionButton(
+              icon: Icons.repeat_rounded,
+              tooltip: post.reposted ? 'Undo repost' : 'Repost',
+              count: post.repostCount,
+              active: post.reposted,
+              activeColor: palette.verified,
+              onTap: onRepost == null
+                  ? null
+                  : post.reposted
+                      ? () => _showUndoRepost(context, onRepost!)
+                      : onQuote ?? onRepost,
             ),
             const Spacer(),
             Transform.translate(

@@ -7,8 +7,9 @@ import '../../domain/entities/post.dart';
 import '../../domain/usecases/create_post.dart';
 import 'post_card.dart';
 
-/// "Repost with a comment": your words on top, the original post under
-/// them. Returns the comment, or null when cancelled.
+/// The Repost screen that 🔁 opens: an optional comment on top, the original
+/// post under it. Returns the comment ('' for a plain repost), or null when
+/// cancelled.
 class QuoteComposer extends StatefulWidget {
   const QuoteComposer({required this.post, this.username, super.key});
 
@@ -38,7 +39,7 @@ class _QuoteComposerState extends State<QuoteComposer> {
   }
 
   int get _left => CreatePost.maxLength - _text.text.length;
-  bool get _canPost => _text.text.trim().isNotEmpty && _left >= 0;
+  bool get _canPost => _left >= 0; // the comment is optional
 
   @override
   Widget build(BuildContext context) {
@@ -79,7 +80,7 @@ class _QuoteComposerState extends State<QuoteComposer> {
                       minimumSize: const Size(74, 36),
                       textStyle: inter(15, weight: FontWeight.w600),
                     ),
-                    child: const Text('Post'),
+                    child: const Text('Repost'),
                   ),
                 ],
               ),
@@ -104,13 +105,13 @@ class _QuoteComposerState extends State<QuoteComposer> {
                                       weight: FontWeight.w600, color: onSurface)),
                             TextField(
                               controller: _text,
-                              autofocus: true,
+                              autofocus: false,
                               maxLines: null,
                               minLines: 2,
                               onChanged: (_) => setState(() {}),
                               style: inter(17, color: onSurface),
                               decoration: InputDecoration(
-                                hintText: 'Add a comment',
+                                hintText: 'Add a comment (optional)',
                                 hintStyle: inter(17, color: palette.muted),
                                 border: InputBorder.none,
                                 enabledBorder: InputBorder.none,

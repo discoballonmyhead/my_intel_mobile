@@ -185,6 +185,7 @@ features:
         title: All / Following / News filters
         steps: [Tap Following, Tap News, Tap All]
         expected:
+          - The three buttons share the row equally, edge to edge with the posts' margins
           - Each filter shows its posts or its empty message
           - Following with no follows reads "Follow people to see their posts here"
         automation: .maestro/feed/filters.yaml
@@ -658,32 +659,42 @@ features:
     status: ready
     note: Maestro cannot reach the buttons inside repost cards (nesting depth), so these are manual for now.
     cases:
-      - id: repost.menu
-        title: 🔁 opens a small menu
-        steps: [Tap 🔁 on someone else's post]
-        expected: ['Menu under the button: "Repost" and "Repost with a comment"']
+      - id: repost.button
+        title: 🔁 opens the Repost screen
+        steps: [Tap 🔁 on a post you haven't reposted]
+        expected:
+          - The Repost screen opens straight away (no menu), with "Add a comment (optional)" and the original in a soft card
+          - The Repost button is enabled while the comment box is empty
         automation: manual
       - id: repost.plain
         title: Repost without a comment
-        steps: [Tap 🔁, Choose Repost]
+        steps: [Tap 🔁, leave the box empty, Tap Repost]
         expected:
-          - '"You reposted · now" at the top of the Feed, original in a soft card; 🔁 green'
+          - '"<your username> reposted 🔁 · now" at the top of the Feed (your username, not "You"), with the original in a soft card under it; 🔁 green'
+          - It looks the same as a repost with a comment, minus the comment
           - It also shows under Posts on your Profile
         automation: manual
       - id: repost.comment
         title: Repost with a comment
-        steps: [Tap 🔁, Choose "Repost with a comment", Write, Post]
+        steps: [Tap 🔁, Write a comment, Tap Repost]
         expected: [Your comment with the original in a soft card below]
         automation: manual
       - id: repost.undo
         title: Undo repost
-        steps: [Tap the green 🔁, Choose Undo repost]
-        expected: [The repost disappears from the Feed and the Profile]
+        steps: [Tap the green 🔁]
+        expected:
+          - A sheet "You reposted this" with Undo repost (red) and Cancel
+          - Undo repost removes it from the Feed and the Profile; Cancel leaves it
         automation: manual
       - id: repost.others
         title: How followers see it
-        expected: ['"<your name> reposted · 2h" above the original; their 🔁 stays grey']
+        expected: ['"<your name> reposted 🔁 · 2h" with the original in a soft card; their 🔁 stays grey']
         automation: manual
+      - id: repost.empty_comment
+        title: An empty comment is a plain repost
+        expected: [Blank or spaces-only comment is sent as no comment]
+        automation: unit
+        test: test/features/feed/toggle_repost_test.dart
 
   # ── Unit tests ─────────────────────────────────────────────────────────────
   - id: messages.inbox
