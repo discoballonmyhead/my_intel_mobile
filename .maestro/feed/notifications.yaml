@@ -1,0 +1,13 @@
+# test_plan: feed.notifications.bell, feed.notifications.list
+appId: ${APP_ID || "app.statelesslabs.mintelspace"}
+tags: [feed]
+---
+- launchApp
+- runFlow: ../subflows/login.yaml
+- tapOn: "Notifications.*"
+- assertVisible: "Notifications"
+- assertVisible: "All"
+- assertVisible: "Mentions"
+- assertVisible: "Follows"
+- tapOn: "Follows"
+- tapOn: "All"

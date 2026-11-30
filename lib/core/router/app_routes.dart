@@ -23,6 +23,7 @@ class AppRoutes {
 
   // Pushed routes
   static const String search = '/search';
+  static const String notifications = '/notifications';
 
   /// The leaning compass (private to the user) and the feed filter.
   static const String compass = '/compass';
@@ -97,6 +98,7 @@ class RouteNames {
   static const String addMembers = 'addMembers';
   static const String profile = 'profile';
   static const String search = 'search';
+  static const String notifications = 'notifications';
   static const String compass = 'compass';
   static const String settings = 'settings';
   static const String deleteAccount = 'deleteAccount';

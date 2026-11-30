@@ -9,10 +9,14 @@ class DbSchemas {
   static const String moderation = 'moderation';
   static const String messaging = 'messaging';
   static const String admin = 'admin';
+  static const String social = 'social';
 }
 
 class DbTables {
   const DbTables._();
+
+  // social
+  static const String notifications = 'notifications';
 
   // content
   static const String posts = 'posts';

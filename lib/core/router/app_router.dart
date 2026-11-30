@@ -40,6 +40,8 @@ import '../../features/profile/presentation/providers/transient_channel_cubit.da
 import '../../features/search/presentation/pages/search_page.dart';
 import '../../features/lean/presentation/cubits/lean_cubit.dart';
 import '../../features/lean/presentation/pages/compass_page.dart';
+import '../../features/notifications/presentation/cubits/notifications_cubit.dart';
+import '../../features/notifications/presentation/pages/notifications_page.dart';
 import '../../features/shell/presentation/pages/app_shell.dart';
 import '../../features/shell/presentation/pages/not_found_page.dart';
 import '../../features/stories/presentation/pages/articles_page.dart';
@@ -227,6 +229,15 @@ class AppRouter {
           name: RouteNames.search,
           parentNavigatorKey: _rootKey,
           builder: (context, state) => const SearchPage(),
+        ),
+        GoRoute(
+          path: AppRoutes.notifications,
+          name: RouteNames.notifications,
+          parentNavigatorKey: _rootKey,
+          builder: (context, state) => BlocProvider<NotificationsCubit>.value(
+            value: sl<NotificationsCubit>(),
+            child: const NotificationsPage(),
+          ),
         ),
         GoRoute(
           path: AppRoutes.compass,

@@ -204,6 +204,42 @@ features:
           - 'A red "N new posts" pill appears; tapping it shows them, briefly highlighted'
         automation: manual
 
+  - id: feed.notifications
+    title: Notifications (bell on the Feed)
+    cases:
+      - id: feed.notifications.bell
+        title: Bell sits next to search
+        steps: [Open the Feed]
+        expected:
+          - A bell is at the top right, beside search
+          - With unread notifications it shows a red count (99+ above 99)
+        automation: .maestro/feed/notifications.yaml
+      - id: feed.notifications.list
+        title: The Notifications screen
+        steps: [Tap the bell]
+        expected:
+          - 'Titled "Notifications", with All / Mentions / Follows across the full width'
+          - Rows are grouped Today / This week / Earlier, newest first
+          - 'Each row: picture with a coloured kind badge, "name liked your post", a line of the post, the time'
+          - Unread rows are tinted with a red dot
+          - 'With nothing yet: "No notifications yet"'
+        automation: .maestro/feed/notifications.yaml
+      - id: feed.notifications.read
+        title: Reading and opening
+        steps: [Tap a row; then tap "Mark all read"]
+        expected:
+          - Tapping a row marks it read and opens the post (or the person's channel for follows, Messages for messages)
+          - The bell's count drops at once
+          - Mark all read clears every dot and the count; it disappears when nothing is unread
+        automation: manual
+      - id: feed.notifications.live
+        title: New notifications arrive live
+        steps: [From the website on another account, like or follow this account]
+        expected:
+          - The bell's count goes up without reopening the app
+          - Signing in as someone else never shows the previous account's notifications
+        automation: manual
+
   - id: feed.post_actions
     area: Feed
     name: Post actions
