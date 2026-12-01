@@ -136,7 +136,7 @@ class SettingsPage extends StatelessWidget {
   }
 }
 
-/// "Become an OSINT analyst" with a small Apply button, or the state of an
+/// "Become a verified source" with a small Apply button, or the state of an
 /// application that has been sent.
 class _AnalystCard extends StatelessWidget {
   const _AnalystCard({required this.application});
@@ -159,8 +159,8 @@ class _AnalystCard extends StatelessWidget {
       null => (
           Icons.verified_user_rounded,
           palette.accent,
-          'Become an OSINT analyst',
-          'MINT’s core: analysts publish intel that becomes the stories everyone reads.',
+          'Become a verified source',
+          'MINT’s core: verified sources publish intel that becomes the stories everyone reads.',
           'Apply',
         ),
       _ when app.isPending => (
@@ -188,8 +188,8 @@ class _AnalystCard extends StatelessWidget {
       _ => (
           Icons.verified_user_rounded,
           palette.accent,
-          'Become an OSINT analyst',
-          'MINT’s core: analysts publish intel that becomes the stories everyone reads.',
+          'Become a verified source',
+          'MINT’s core: verified sources publish intel that becomes the stories everyone reads.',
           'Apply',
         ),
     };

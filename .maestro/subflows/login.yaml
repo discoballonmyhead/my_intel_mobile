@@ -3,14 +3,16 @@ appId: ${APP_ID || "app.statelesslabs.mintelspace"}
 ---
 - runFlow:
     when:
-      visible: "SIGN IN"
+      visible: "Sign in"
     commands:
       - tapOn: "Email"
       - inputText: ${MINT_EMAIL}
       - tapOn: "Password"
       - inputText: ${MINT_PASSWORD}
       - hideKeyboard
-      - tapOn: "SIGN IN"
+      - tapOn:
+          text: "Sign in"
+          index: 1  # 0 is the Sign in / Create account switch
 - extendedWaitUntil:
     visible: "(?s)Feed.*"
     timeout: 15000

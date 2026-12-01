@@ -25,11 +25,10 @@ class AppLoader extends StatelessWidget {
           if (label != null) ...[
             const SizedBox(height: 12),
             Text(
-              label!.toUpperCase(),
-              style: AppTypography.mono(
+              label!,
+              style: AppTypography.label(
                 size: 10,
                 color: context.palette.muted,
-                letterSpacing: 1.5,
               ),
             ),
           ],

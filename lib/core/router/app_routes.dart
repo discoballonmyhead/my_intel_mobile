@@ -13,7 +13,6 @@ class AppRoutes {
   static const String feed = '/feed';
   static const String articles = '/articles';
   static const String live = '/live';
-  static const String reels = '/reels';
   static const String messages = '/messages';
   static const String profile = '/profile';
 
@@ -24,6 +23,7 @@ class AppRoutes {
 
   // Pushed routes
   static const String search = '/search';
+  static const String notifications = '/notifications';
 
   /// The leaning compass (private to the user) and the feed filter.
   static const String compass = '/compass';
@@ -67,7 +67,6 @@ class AppRoutes {
   static const List<String> shellTabs = [
     feed,
     articles,
-    reels,
     messages,
     profile
   ];
@@ -93,13 +92,13 @@ class RouteNames {
   static const String feed = 'feed';
   static const String articles = 'articles';
   static const String live = 'live';
-  static const String reels = 'reels';
   static const String messages = 'messages';
   static const String newMessage = 'newMessage';
   static const String chat = 'chat';
   static const String addMembers = 'addMembers';
   static const String profile = 'profile';
   static const String search = 'search';
+  static const String notifications = 'notifications';
   static const String compass = 'compass';
   static const String settings = 'settings';
   static const String deleteAccount = 'deleteAccount';

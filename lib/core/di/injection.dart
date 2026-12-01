@@ -63,6 +63,7 @@ import 'modules/posts_module.dart';
 import 'modules/reports_module.dart';
 import 'modules/web_parity_module.dart';
 import 'modules/lean_module.dart';
+import 'modules/notifications_module.dart';
 import '../../features/feed/data/services/feed_impressions.dart';
 
 final sl = GetIt.instance; // sl stands for Service Locator
@@ -254,5 +255,6 @@ class Injection {
     registerReportsModule(sl);
     registerWebParityModule(sl);
     registerLeanModule(sl);
+    registerNotificationsModule(sl);
   }
 }

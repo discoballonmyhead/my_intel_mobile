@@ -27,13 +27,13 @@ class VerifyEmailPage extends StatelessWidget {
       builder: (context, state) {
         return AuthScaffold(
           topBar: AuthStatusBar(
-            label: 'CONFIRM YOUR EMAIL',
+            label: 'Confirm your email',
             dotColor: palette.verified,
             onBack: backToSignIn,
           ),
           stage: RecoveryStage(
             icon: Icons.mark_email_unread_outlined,
-            caption: 'ALMOST THERE',
+            caption: 'Almost there',
             tint: palette.verified,
             waves: true,
           ),
@@ -69,7 +69,7 @@ class VerifyEmailPage extends StatelessWidget {
                   ),
                 ),
               const SizedBox(height: 6),
-              AuthPrimaryButton(label: 'BACK TO SIGN IN', onPressed: backToSignIn),
+              AuthPrimaryButton(label: 'Back to sign in', onPressed: backToSignIn),
             ],
           ),
         );

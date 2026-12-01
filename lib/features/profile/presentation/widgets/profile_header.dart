@@ -29,7 +29,7 @@ class ProfileHeader extends StatelessWidget {
   final VoidCallback onFollowing;
   final VoidCallback? onEdit;
 
-  /// Under the name, e.g. "OSINT analyst · Follows you".
+  /// Under the name, e.g. "Verified source · Follows you".
   final String? subtitle;
 
   /// Replaces Edit profile.

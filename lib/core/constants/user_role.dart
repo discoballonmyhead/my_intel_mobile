@@ -4,9 +4,9 @@
 /// core rather than in any one feature's domain folder. The weights mirror
 /// `moderation.set_note_weight()` on the database side.
 enum UserRole {
-  public('public', 'PUBLIC', 1),
-  reporter('reporter', 'REPORTER', 1),
-  osint('osint', 'OSINT ANALYST', 3),
+  public('public', 'INDIVIDUAL', 1),
+  reporter('reporter', 'ORGANIZATION', 1),
+  osint('osint', 'VERIFIED SOURCE', 3),
   moderator('moderator', 'MODERATOR', 3),
   admin('admin', 'ADMIN', 10);
 
@@ -26,11 +26,11 @@ enum UserRole {
         _ => UserRole.public,
       };
 
-  /// Sentence-case name for people-facing text ("Member", "OSINT analyst").
+  /// Sentence-case name for people-facing text ("Individual", "Verified source").
   String get displayName => switch (this) {
-        public => 'Member',
-        reporter => 'Reporter',
-        osint => 'OSINT analyst',
+        public => 'Individual',
+        reporter => 'Organization',
+        osint => 'Verified source',
         moderator => 'Moderator',
         admin => 'Admin',
       };

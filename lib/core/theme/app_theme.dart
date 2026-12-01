@@ -78,11 +78,10 @@ class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: AppTypography.mono(
-          size: 13,
-          weight: FontWeight.w600,
+        titleTextStyle: textTheme.titleLarge?.copyWith(
+          fontSize: 17,
+          fontWeight: FontWeight.w600,
           color: text,
-          letterSpacing: 1.5,
         ),
         systemOverlayStyle: brightness == Brightness.dark
             ? SystemUiOverlayStyle.light
@@ -133,8 +132,7 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
           ),
-          textStyle: AppTypography.mono(
-              size: 12, weight: FontWeight.w600, letterSpacing: 1),
+          textStyle: AppTypography.label(size: 13, weight: FontWeight.w600),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -145,8 +143,7 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
           ),
-          textStyle: AppTypography.mono(
-              size: 12, weight: FontWeight.w600, letterSpacing: 1),
+          textStyle: AppTypography.label(size: 13, weight: FontWeight.w600),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
@@ -155,8 +152,7 @@ class AppTheme {
       chipTheme: ChipThemeData(
         backgroundColor: palette.surface2,
         side: BorderSide(color: border),
-        labelStyle:
-            AppTypography.mono(size: 10, color: muted, letterSpacing: 1),
+        labelStyle: AppTypography.label(size: 10, color: muted),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
         ),
@@ -169,15 +165,17 @@ class AppTheme {
         height: 62,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         labelTextStyle: WidgetStateProperty.resolveWith(
-          (states) => AppTypography.mono(
-            size: 9,
-            color: states.contains(WidgetState.selected) ? accent : idleTab,
-            letterSpacing: 0.5,
-          ),
+          (states) {
+            final selected = states.contains(WidgetState.selected);
+            return AppTypography.navLabel(
+              color: selected ? accent : idleTab,
+              selected: selected,
+            );
+          },
         ),
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
-            size: 20,
+            size: 24,
             color: states.contains(WidgetState.selected) ? accent : idleTab,
           ),
         ),
@@ -185,10 +183,12 @@ class AppTheme {
       navigationRailTheme: NavigationRailThemeData(
         backgroundColor: surface,
         indicatorColor: palette.activeBg,
-        selectedIconTheme: IconThemeData(color: accent, size: 21),
-        unselectedIconTheme: IconThemeData(color: idleTab, size: 21),
-        selectedLabelTextStyle: AppTypography.mono(size: 10, color: accent),
-        unselectedLabelTextStyle: AppTypography.mono(size: 10, color: idleTab),
+        selectedIconTheme: IconThemeData(color: accent, size: 24),
+        unselectedIconTheme: IconThemeData(color: idleTab, size: 24),
+        selectedLabelTextStyle:
+            AppTypography.navLabel(color: accent, selected: true),
+        unselectedLabelTextStyle:
+            AppTypography.navLabel(color: idleTab, selected: false),
       ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: surface,

@@ -17,7 +17,6 @@ import '../../features/comments/presentation/pages/post_detail_page.dart';
 import '../../features/e2ee/presentation/pages/restore_messages_page.dart';
 import '../../features/e2ee/presentation/pages/secure_messaging_page.dart';
 import '../../features/feed/presentation/pages/feed_page.dart';
-import '../../features/media/presentation/pages/reels_page.dart';
 import '../../features/messaging/presentation/cubits/chat_cubit.dart';
 import '../../features/messaging/presentation/cubits/new_conversation_cubit.dart';
 import '../../features/messaging/presentation/pages/chat_page.dart';
@@ -41,6 +40,8 @@ import '../../features/profile/presentation/providers/transient_channel_cubit.da
 import '../../features/search/presentation/pages/search_page.dart';
 import '../../features/lean/presentation/cubits/lean_cubit.dart';
 import '../../features/lean/presentation/pages/compass_page.dart';
+import '../../features/notifications/presentation/cubits/notifications_cubit.dart';
+import '../../features/notifications/presentation/pages/notifications_page.dart';
 import '../../features/shell/presentation/pages/app_shell.dart';
 import '../../features/shell/presentation/pages/not_found_page.dart';
 import '../../features/stories/presentation/pages/articles_page.dart';
@@ -160,15 +161,6 @@ class AppRouter {
             StatefulShellBranch(
               routes: [
                 GoRoute(
-                  path: AppRoutes.reels,
-                  name: RouteNames.reels,
-                  builder: (context, state) => const ReelsPage(),
-                ),
-              ],
-            ),
-            StatefulShellBranch(
-              routes: [
-                GoRoute(
                   path: AppRoutes.messages,
                   name: RouteNames.messages,
                   builder: (context, state) => const InboxPage(),
@@ -237,6 +229,15 @@ class AppRouter {
           name: RouteNames.search,
           parentNavigatorKey: _rootKey,
           builder: (context, state) => const SearchPage(),
+        ),
+        GoRoute(
+          path: AppRoutes.notifications,
+          name: RouteNames.notifications,
+          parentNavigatorKey: _rootKey,
+          builder: (context, state) => BlocProvider<NotificationsCubit>.value(
+            value: sl<NotificationsCubit>(),
+            child: const NotificationsPage(),
+          ),
         ),
         GoRoute(
           path: AppRoutes.compass,

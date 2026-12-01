@@ -5,7 +5,7 @@ tags: [auth]
 - launchApp:
     clearState: true
 - extendedWaitUntil:
-    visible: "SIGN IN"
+    visible: "Sign in"
     timeout: 15000
 - assertVisible: "Email"
 - assertVisible: "Password"

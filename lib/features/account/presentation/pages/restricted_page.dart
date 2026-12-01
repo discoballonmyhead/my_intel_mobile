@@ -49,22 +49,22 @@ class RestrictedPage extends StatelessWidget {
                     const SizedBox(height: AppSpacing.md),
                     Text(
                       restriction.expiresAt == null
-                          ? 'PERMANENT'
-                          : 'UNTIL ${restriction.expiresAt!.absolute.toUpperCase()}',
+                          ? 'Permanent'
+                          : 'Until ${restriction.expiresAt!.absolute}',
                       textAlign: TextAlign.center,
-                      style: AppTypography.mono(
-                          size: 10, color: palette.muted, letterSpacing: 1.5),
+                      style:
+                          AppTypography.label(size: 10, color: palette.muted),
                     ),
                   ],
                   const SizedBox(height: AppSpacing.xxl),
                   OutlinedButton(
                     onPressed: () => context.read<AccessCubit>().refresh(),
-                    child: const Text('CHECK AGAIN'),
+                    child: const Text('Check again'),
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   TextButton(
                     onPressed: () => context.read<AuthCubit>().signOut(),
-                    child: const Text('SIGN OUT'),
+                    child: const Text('Sign out'),
                   ),
                 ],
               ),

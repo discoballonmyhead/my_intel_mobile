@@ -37,12 +37,14 @@ class AuthRepositoryImpl implements AuthRepository {
     required String password,
     required String username,
     UserRole role = UserRole.public,
+    Map<String, String> details = const {},
   }) =>
       _guard(() => _remote.signUp(
             email: email,
             password: password,
             username: username,
             role: role,
+            details: details,
           ));
 
   @override

@@ -139,7 +139,7 @@ class _CommunityNotesSheetState extends State<CommunityNotesSheet> {
                                 SubmitNoteMinimum.minLength
                             ? null
                             : _submit,
-                        child: const Text('ADD NOTE'),
+                        child: const Text('Add note'),
                       ),
                     ],
                   ),
@@ -183,17 +183,16 @@ class _ThresholdBar extends StatelessWidget {
         Row(
           children: [
             Text(
-              moderation.isDisputed ? 'DISPUTED' : 'COMMUNITY NOTES',
-              style: AppTypography.mono(
+              moderation.isDisputed ? 'Disputed' : 'Community notes',
+              style: AppTypography.label(
                 size: 11,
                 color: moderation.isDisputed ? palette.warn : palette.muted,
-                letterSpacing: 1.5,
               ),
             ),
             const Spacer(),
             Text(
               '${moderation.supportWeight} support · ${moderation.challengeWeight} challenge',
-              style: AppTypography.mono(size: 9, color: palette.muted),
+              style: AppTypography.label(size: 9, color: palette.muted),
             ),
           ],
         ),
@@ -237,13 +236,13 @@ class _NoteTile extends StatelessWidget {
           Row(
             children: [
               Text(
-                note.challenges ? 'CHALLENGES' : 'SUPPORTS',
-                style: AppTypography.mono(size: 9, color: color, letterSpacing: 1),
+                note.challenges ? 'Challenges' : 'Supports',
+                style: AppTypography.label(size: 9, color: color),
               ),
               const SizedBox(width: AppSpacing.sm),
               Text(
                 '@${note.author?.username ?? 'unknown'} · weight ${note.weight}',
-                style: AppTypography.mono(size: 9, color: palette.muted),
+                style: AppTypography.label(size: 9, color: palette.muted),
               ),
             ],
           ),
@@ -252,8 +251,8 @@ class _NoteTile extends StatelessWidget {
           if (note.accuracyRating != null) ...[
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'RATED ${note.accuracyRating!.toUpperCase()}',
-              style: AppTypography.mono(size: 9, color: palette.accent),
+              'Rated ${note.accuracyRating!}',
+              style: AppTypography.label(size: 9, color: palette.accent),
             ),
           ],
         ],

@@ -80,13 +80,13 @@ class _ReporterBadgeSheetState extends State<ReporterBadgeSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Reporter badge',
+          Text('Organization badge',
               textAlign: TextAlign.center,
               style: inter(18, weight: FontWeight.w600, color: onSurface)),
           const SizedBox(height: 8),
           Text(
-            'Reporters publish long articles and go live, citing their sources. '
-            'Tell us where you report and our team will review it.',
+            'Organizations publish long articles and go live, citing their sources. '
+            'Tell us about your organization and our team will review it.',
             textAlign: TextAlign.center,
             style: inter(14, color: palette.muted, height: 1.4),
           ),
@@ -95,7 +95,7 @@ class _ReporterBadgeSheetState extends State<ReporterBadgeSheet> {
             Text('Your request is in review.',
                 textAlign: TextAlign.center, style: inter(15, color: palette.verified))
           else if (_status == 'approved')
-            Text('You have the Reporter badge.',
+            Text('You have the Organization badge.',
                 textAlign: TextAlign.center, style: inter(15, color: palette.verified))
           else ...[
             if (_status == 'rejected')

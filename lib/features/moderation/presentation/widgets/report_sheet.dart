@@ -61,7 +61,7 @@ class ReportSheet extends StatelessWidget {
                   const SizedBox(height: AppSpacing.lg),
                   FilledButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    child: const Text('DONE'),
+                    child: const Text('Done'),
                   ),
                 ],
               ),
@@ -122,7 +122,7 @@ class ReportSheet extends StatelessWidget {
                           height: 18,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Text('SUBMIT REPORT'),
+                      : const Text('Submit report'),
                 ),
                 const SizedBox(height: AppSpacing.xl),
               ],

@@ -25,7 +25,7 @@ class UserAvatar extends StatelessWidget {
               size: radius, color: palette.muted)
           : Text(
               trimmed.characters.first.toUpperCase(),
-              style: AppTypography.mono(size: radius * 0.8, color: palette.accent),
+              style: AppTypography.label(size: radius * 0.8, color: palette.accent),
             ),
     );
   }

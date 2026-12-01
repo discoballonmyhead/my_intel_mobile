@@ -44,7 +44,8 @@ class _FakeAuth implements AuthRepository {
           {required String email,
           required String password,
           required String username,
-          UserRole role = UserRole.public}) =>
+          UserRole role = UserRole.public,
+          Map<String, String> details = const {}}) =>
       throw UnimplementedError();
   @override
   Future<Result<void>> signOut() => throw UnimplementedError();

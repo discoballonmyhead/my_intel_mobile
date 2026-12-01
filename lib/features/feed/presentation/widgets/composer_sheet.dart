@@ -330,12 +330,12 @@ class _ComposerSheetState extends State<ComposerSheet> {
                 children: [
                   Icon(Icons.warning_amber_rounded, size: 20, color: palette.warn),
                   const SizedBox(width: 8),
-                  Text('POST AS NEWS?',
-                      style: AppTypography.mono(
-                          size: 13,
-                          weight: FontWeight.w800,
-                          color: palette.warn,
-                          letterSpacing: 1.5)),
+                  Text('Post as news?',
+                      style: AppTypography.label(
+                        size: 13,
+                        weight: FontWeight.w800,
+                        color: palette.warn,
+                      )),
                 ],
               ),
               const SizedBox(height: 12),

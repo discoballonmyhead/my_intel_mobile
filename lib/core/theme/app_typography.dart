@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// Inter for prose, JetBrains Mono for labels, tags, counters and timestamps —
-/// the same pairing the web client uses.
+/// Inter everywhere. Only encryption safety numbers use a monospace font, so
+/// their digits line up for comparison.
 class AppTypography {
   const AppTypography._();
 
@@ -25,18 +25,44 @@ class AppTypography {
     );
   }
 
-  /// Monospace style for tags, roles, counters and nav labels.
-  static TextStyle mono({
+  /// Labels under the bottom bar and side rail icons: Inter, like the posts.
+  /// The tab you're on is a little bolder as well as accent-coloured.
+  static TextStyle navLabel({
+    required Color color,
+    required bool selected,
+    double size = 12,
+  }) {
+    return GoogleFonts.inter(
+      fontSize: size,
+      fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+      color: color,
+    );
+  }
+
+  /// Small labels: tags, roles, counters, times. Inter, like the rest of the
+  /// app. (These used to be JetBrains Mono; the sizes callers pass are the old
+  /// mono sizes, so they're nudged up here to read the same as before.)
+  /// Capitals get a little tracking; normal text gets none.
+  static TextStyle label({
     double size = 11,
     FontWeight weight = FontWeight.w500,
     Color? color,
-    double letterSpacing = 0.5,
+    double letterSpacing = 0,
   }) {
-    return GoogleFonts.jetBrainsMono(
-      fontSize: size,
+    return GoogleFonts.inter(
+      fontSize: _labelSize(size),
       fontWeight: weight,
       color: color,
-      letterSpacing: letterSpacing,
+      letterSpacing: letterSpacing > 0.4 ? 0.4 : letterSpacing,
     );
+  }
+
+  static double _labelSize(double s) {
+    if (s <= 8.5) return 10;
+    if (s <= 9.5) return 11;
+    if (s <= 11.5) return 12;
+    if (s <= 12.5) return 13;
+    if (s <= 13.5) return 15;
+    return s;
   }
 }

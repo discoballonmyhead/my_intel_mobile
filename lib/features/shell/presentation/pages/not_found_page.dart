@@ -24,7 +24,7 @@ class NotFoundPage extends StatelessWidget {
             children: [
               Text(
                 '404',
-                style: AppTypography.mono(
+                style: AppTypography.label(
                   size: 40,
                   color: palette.accent,
                   letterSpacing: 4,
@@ -39,7 +39,7 @@ class NotFoundPage extends StatelessWidget {
               const SizedBox(height: AppSpacing.xl),
               FilledButton(
                 onPressed: () => context.go(AppRoutes.feed),
-                child: const Text('BACK TO FEED'),
+                child: const Text('Back to feed'),
               ),
             ],
           ),

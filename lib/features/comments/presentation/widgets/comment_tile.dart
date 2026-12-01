@@ -76,21 +76,21 @@ class CommentTile extends StatelessWidget {
                       ),
                       if (author != null) RoleBadge(role: author.role, compact: true),
                       if (isPostAuthor)
-                        Text('AUTHOR',
-                            style: AppTypography.mono(size: 8, color: palette.accent)),
+                        Text('Author',
+                            style: AppTypography.label(size: 8, color: palette.accent)),
                       Text(
                         comment.isEdited
                             ? '${comment.createdAt.timeAgo} · edited'
                             : comment.createdAt.timeAgo,
-                        style: AppTypography.mono(size: 9, color: palette.muted),
+                        style: AppTypography.label(size: 9, color: palette.muted),
                       ),
                     ],
                   ),
                 if (comment.isRemoved && !comment.isDeleted)
                   Padding(
                     padding: const EdgeInsets.only(top: 2),
-                    child: Text('REMOVED BY MODERATORS',
-                        style: AppTypography.mono(size: 8, color: palette.accent2)),
+                    child: Text('Removed by moderators',
+                        style: AppTypography.label(size: 8, color: palette.accent2)),
                   ),
                 const SizedBox(height: 2),
                 if (comment.replyToProfile != null && !gone)
@@ -175,7 +175,7 @@ class _SmallAction extends StatelessWidget {
             Icon(icon, size: 14, color: color),
             if (label != null) ...[
               const SizedBox(width: AppSpacing.xs),
-              Text(label!, style: AppTypography.mono(size: 9, color: color)),
+              Text(label!, style: AppTypography.label(size: 9, color: color)),
             ],
           ],
         ),

@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../../notifications/presentation/widgets/notifications_bell.dart';
 import '../../../../core/config/env.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/error/failures.dart';
@@ -207,7 +208,7 @@ class _FeedPageState extends State<FeedPage> {
             context,
             title: 'Delete post?',
             message: 'It disappears from every feed. This cannot be undone.',
-            confirmLabel: 'DELETE',
+            confirmLabel: 'Delete',
             destructive: true,
           );
           if (!confirmed || !mounted) return;
@@ -337,10 +338,17 @@ class _FeedPageState extends State<FeedPage> {
                         const Positioned(left: 6, child: _CompassButton()),
                         Positioned(
                           right: 6,
-                          child: IconButton(
-                            tooltip: 'Search',
-                            icon: const Icon(Icons.search_rounded),
-                            onPressed: () => context.push(AppRoutes.search),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              IconButton(
+                                tooltip: 'Search',
+                                icon: const Icon(Icons.search_rounded),
+                                onPressed: () =>
+                                    context.push(AppRoutes.search),
+                              ),
+                              const NotificationsBell(),
+                            ],
                           ),
                         ),
                       ],
@@ -492,6 +500,8 @@ class _FilterChips extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               child: Text(
                 label,
+                textAlign: TextAlign.center,
+                maxLines: 1,
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
@@ -511,13 +521,14 @@ class _FilterChips extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: palette.border)),
       ),
+      // The three share the row equally, lined up with the posts' margins.
       child: Row(
         children: [
-          chip(_FeedFilter.all, 'All'),
+          Expanded(child: chip(_FeedFilter.all, 'All')),
           const SizedBox(width: 8),
-          chip(_FeedFilter.following, 'Following'),
+          Expanded(child: chip(_FeedFilter.following, 'Following')),
           const SizedBox(width: 8),
-          chip(_FeedFilter.news, 'News'),
+          Expanded(child: chip(_FeedFilter.news, 'News')),
         ],
       ),
     );

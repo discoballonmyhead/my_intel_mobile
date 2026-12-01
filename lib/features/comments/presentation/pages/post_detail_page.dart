@@ -159,7 +159,7 @@ class _PostDetailPageState extends State<PostDetailPage> {
             message: comment.isRoot && comment.replyCount > 0
                 ? 'Replies stay visible; the comment shows as deleted.'
                 : 'This cannot be undone.',
-            confirmLabel: 'DELETE',
+            confirmLabel: 'Delete',
             destructive: true,
           );
           if (ok) await cubit.deleteComment(comment);
@@ -203,7 +203,7 @@ class _PostDetailPageState extends State<PostDetailPage> {
             context,
             title: 'Delete post?',
             message: 'It disappears from every feed. This cannot be undone.',
-            confirmLabel: 'DELETE',
+            confirmLabel: 'Delete',
             destructive: true,
           );
           if (!confirmed || !mounted) return;
@@ -256,7 +256,7 @@ class _PostDetailPageState extends State<PostDetailPage> {
           final post = state.post;
 
           return Scaffold(
-            appBar: AppBar(title: const Text('POST')),
+            appBar: AppBar(title: const Text('Post')),
             body: switch (state.status) {
               PostDetailStatus.loading => const AppLoader(),
               PostDetailStatus.error => AppErrorView(
@@ -352,9 +352,9 @@ class _Thread extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(
             AppSpacing.lg, AppSpacing.md, AppSpacing.lg, AppSpacing.xs),
         child: Text(
-          '${state.commentCount} COMMENT${state.commentCount == 1 ? '' : 'S'}',
-          style: AppTypography.mono(
-              size: 10, color: palette.muted, letterSpacing: 1.5),
+          '${state.commentCount} comment${state.commentCount == 1 ? '' : 's'}',
+          style: AppTypography.label(
+              size: 12, weight: FontWeight.w600, color: Theme.of(context).colorScheme.onSurface),
         ),
       ),
       if (state.comments.isEmpty)
@@ -417,12 +417,13 @@ class _Thread extends StatelessWidget {
                         : () => cubit.toggleThread(root),
                     child: Text(
                       !expanded
-                          ? '— VIEW ${root.replyCount} '
-                              'REPL${root.replyCount == 1 ? 'Y' : 'IES'}'
+                          ? 'View ${root.replyCount} '
+                              'repl${root.replyCount == 1 ? 'y' : 'ies'}'
                           : remaining > 0
-                              ? '— VIEW $remaining MORE'
-                              : '— HIDE REPLIES',
-                      style: AppTypography.mono(size: 9, color: palette.muted),
+                              ? 'View $remaining more'
+                              : 'Hide replies',
+                      style:
+                          AppTypography.label(size: 11, color: palette.muted),
                     ),
                   ),
           ),

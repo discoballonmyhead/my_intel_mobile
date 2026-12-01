@@ -27,7 +27,8 @@ class SupabaseService {
       : content = _client.schema(DbSchemas.content),
         identity = _client.schema(DbSchemas.identity),
         media = _client.schema(DbSchemas.media),
-        moderation = _client.schema(DbSchemas.moderation);
+        moderation = _client.schema(DbSchemas.moderation),
+        social = _client.schema(DbSchemas.social);
 
   final SupabaseClient _client;
 
@@ -55,6 +56,9 @@ class SupabaseService {
   final SupabaseQuerySchema identity;
   final SupabaseQuerySchema media;
   final SupabaseQuerySchema moderation;
+
+  /// `social.notifications`, the same list the website reads.
+  final SupabaseQuerySchema social;
 
   /// RPCs live in `public`, so they go through the default client. This is the
   /// one place a query can cross schema boundaries freely, which is why the

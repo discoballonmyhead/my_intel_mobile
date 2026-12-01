@@ -82,8 +82,8 @@ ChannelCubit _cubit({
 void main() {
   test('the line under the name shows the role and Follows you', () {
     expect(channelSubtitle(_shresth, followsYou: true),
-        'OSINT analyst  ·  Follows you');
-    expect(channelSubtitle(_shresth, followsYou: false), 'OSINT analyst');
+        'Verified source  ·  Follows you');
+    expect(channelSubtitle(_shresth, followsYou: false), 'Verified source');
   });
 
   test('loads the profile, numbers and posts', () async {

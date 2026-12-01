@@ -17,7 +17,7 @@ tags: [feed]
       - assertVisible: "Why are you reporting this?"
       - tapOn: "Misinformation"
       - scrollUntilVisible:
-          element: "SUBMIT REPORT"
-      - assertVisible: "SUBMIT REPORT"
+          element: "Submit report"
+      - assertVisible: "Submit report"
       - swipe:
           direction: DOWN

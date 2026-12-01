@@ -53,19 +53,19 @@ class PostEditHistorySheet extends StatelessWidget {
                   style: Theme.of(context).textTheme.titleMedium),
               const SizedBox(height: AppSpacing.md),
               _Version(
-                label: 'CURRENT · ${post.editedAt?.absolute ?? ''}',
+                label: 'Current · ${post.editedAt?.absolute ?? ''}',
                 body: post.body,
                 highlight: true,
               ),
               ...state.edits.map((e) => _Version(
-                    label: 'BEFORE ${e.editedAt.absolute.toUpperCase()}',
+                    label: 'Before ${e.editedAt.absolute}',
                     body: e.previousBody,
                   )),
               if (state.edits.isEmpty)
                 Padding(
                   padding: const EdgeInsets.all(AppSpacing.lg),
                   child: Text('No earlier versions.',
-                      style: AppTypography.mono(size: 10, color: palette.muted)),
+                      style: AppTypography.label(size: 10, color: palette.muted)),
                 ),
               const SizedBox(height: AppSpacing.xl),
             ],
@@ -97,7 +97,7 @@ class _Version extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(label,
-              style: AppTypography.mono(
+              style: AppTypography.label(
                   size: 9, color: highlight ? palette.accent : palette.muted)),
           const SizedBox(height: AppSpacing.xs),
           Text(body, style: Theme.of(context).textTheme.bodyMedium),

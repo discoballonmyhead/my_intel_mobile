@@ -18,6 +18,7 @@ abstract interface class AuthRemoteDataSource {
     required String password,
     required String username,
     required UserRole role,
+    Map<String, String> details = const {},
   });
   Future<void> signOut();
   Future<void> sendPasswordReset(String email);
@@ -88,12 +89,15 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     required String password,
     required String username,
     required UserRole role,
+    Map<String, String> details = const {},
   }) async {
     try {
       final response = await _service.auth.signUp(
         email: email,
         password: password,
-        data: {'username': username, 'role': role.value},
+        // username and role are read by identity.handle_new_user(); the
+        // step 2 details ride along in the same metadata.
+        data: {...details, 'username': username, 'role': role.value},
       );
       final user = response.user;
       return SignUpResult(

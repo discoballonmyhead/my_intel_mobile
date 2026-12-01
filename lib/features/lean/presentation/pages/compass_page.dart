@@ -45,7 +45,7 @@ class _CompassPageState extends State<_CompassBody> {
       title: 'Turn off the compass?',
       message:
           'Your position and its history are deleted, and the feed goes back to normal.',
-      confirmLabel: 'TURN OFF',
+      confirmLabel: 'Turn off',
       destructive: true,
     );
     if (ok && mounted)

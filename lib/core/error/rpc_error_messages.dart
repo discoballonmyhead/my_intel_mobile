@@ -73,14 +73,14 @@ class RpcErrorMessages {
     'invalid_badge': 'Unknown badge.',
     'already_has_badge': 'You already have that badge.',
     // OSINT applications (migration 20)
-    'already_osint': 'You are already an OSINT analyst.',
+    'already_osint': 'You are already a verified source.',
     'application_already_pending': 'Your application is already in review.',
     'channel_name_length': 'Channel name must be 2–80 characters.',
     'handle_length': 'Handle must be 2–60 characters.',
     'application_too_long': 'Your application is too long.',
     // reporting, live and articles (migrations 16–20)
     'reporter_badge_required':
-        'You need the Reporter or OSINT badge to do that.',
+        'You need the Organization or Verified source badge to do that.',
     'title_length': 'The title must be 3–120 characters.',
     'already_live': 'You are already live. End that stream first.',
     'stream_not_found': 'That live stream no longer exists.',

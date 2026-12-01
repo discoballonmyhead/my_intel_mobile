@@ -199,9 +199,9 @@ class _SourceCard extends StatelessWidget {
   final StorySource source;
 
   static String _role(UserRole role) => switch (role) {
-        UserRole.public => 'Member',
-        UserRole.reporter => 'Reporter',
-        UserRole.osint => 'OSINT analyst',
+        UserRole.public => 'Individual',
+        UserRole.reporter => 'Organization',
+        UserRole.osint => 'Verified source',
         UserRole.moderator => 'Moderator',
         UserRole.admin => 'Admin',
       };

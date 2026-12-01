@@ -121,7 +121,7 @@ class _ReactionChip extends StatelessWidget {
               Icon(ReactionBar.iconOf(type), size: 14, color: fg),
               if (count > 0) ...[
                 const SizedBox(width: AppSpacing.xs),
-                Text('$count', style: AppTypography.mono(size: 10, color: fg)),
+                Text('$count', style: AppTypography.label(size: 10, color: fg)),
               ],
             ],
           ),

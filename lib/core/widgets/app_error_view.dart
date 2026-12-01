@@ -42,7 +42,7 @@ class AppErrorView extends StatelessWidget {
               const SizedBox(height: AppSpacing.lg),
               OutlinedButton(
                 onPressed: onRetry,
-                child: const Text('RETRY'),
+                child: const Text('Retry'),
               ),
             ],
           ],
@@ -69,12 +69,11 @@ class AppEmptyView extends StatelessWidget {
             Icon(icon ?? Icons.inbox_outlined, size: 28, color: context.palette.muted),
             const SizedBox(height: AppSpacing.md),
             Text(
-              message.toUpperCase(),
+              message,
               textAlign: TextAlign.center,
-              style: AppTypography.mono(
+              style: AppTypography.label(
                 size: 10,
                 color: context.palette.muted,
-                letterSpacing: 1.5,
               ),
             ),
           ],
