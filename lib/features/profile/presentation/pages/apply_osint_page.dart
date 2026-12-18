@@ -1,8 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:mint/features/profile/presentation/providers/profile_cubit.dart';
-import 'package:provider/provider.dart';
 
 import '../../../../core/responsive/responsive_scope.dart';
 import '../../../../core/theme/app_colors.dart';

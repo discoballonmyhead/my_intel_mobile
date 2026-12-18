@@ -1,6 +1,4 @@
-import 'dart:async';
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -35,7 +33,6 @@ import '../../features/profile/presentation/pages/follow_list_page.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
 import '../../features/profile/presentation/pages/settings_page.dart';
 import '../../features/profile/presentation/pages/settings_sub_pages.dart';
-import '../../features/profile/presentation/providers/profile_cubit.dart';
 import '../../features/profile/presentation/providers/transient_channel_cubit.dart';
 import '../../features/search/presentation/pages/search_page.dart';
 import '../../features/lean/presentation/cubits/lean_cubit.dart';
@@ -48,26 +45,7 @@ import '../../features/stories/presentation/pages/articles_page.dart';
 import '../../features/stories/presentation/pages/story_detail_page.dart';
 import '../di/injection.dart';
 import 'app_routes.dart';
-
-/// Bridges multiple Cubit streams into a single Listenable for GoRouter.
-class RouterRefreshStream extends ChangeNotifier {
-  RouterRefreshStream(List<Stream<dynamic>> streams) {
-    notifyListeners();
-    for (final stream in streams) {
-      _subscriptions.add(stream.listen((_) => notifyListeners()));
-    }
-  }
-
-  final List<StreamSubscription> _subscriptions = [];
-
-  @override
-  void dispose() {
-    for (final sub in _subscriptions) {
-      sub.cancel();
-    }
-    super.dispose();
-  }
-}
+import 'router_refresh.dart';
 
 class AppRouter {
   const AppRouter._();
@@ -79,15 +57,14 @@ class AppRouter {
 
   static GoRouter build({
     required AuthCubit authCubit,
-    required ProfileCubit profileCubit,
     required AccessCubit accessCubit,
   }) {
     return GoRouter(
       navigatorKey: _rootKey,
       initialLocation: AppRoutes.feed,
+      // Redirects depend only on the session and the account's sanctions.
       refreshListenable: RouterRefreshStream([
         authCubit.stream,
-        profileCubit.stream,
         accessCubit.stream,
       ]),
       debugLogDiagnostics: false,
@@ -96,7 +73,6 @@ class AppRouter {
       redirect: (context, state) => _redirect(
         state,
         auth: authCubit.state,
-        profile: profileCubit.state,
         access: accessCubit.state,
       ),
       routes: [
@@ -417,7 +393,6 @@ class AppRouter {
   static String? _redirect(
     GoRouterState state, {
     required AuthState auth,
-    required ProfileState profile,
     required AccessState access,
   }) {
     final location = state.matchedLocation;

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/di/injection.dart';
@@ -77,8 +77,8 @@ class _ChangeEmailPageState extends State<ChangeEmailPage> {
                 child: Container(
                   width: 88,
                   height: 88,
-                  decoration:
-                      BoxDecoration(color: palette.surface2, shape: BoxShape.circle),
+                  decoration: BoxDecoration(
+                      color: palette.surface2, shape: BoxShape.circle),
                   child: Icon(Icons.mark_email_unread_outlined,
                       size: 42, color: palette.accent),
                 ),
@@ -95,7 +95,8 @@ class _ChangeEmailPageState extends State<ChangeEmailPage> {
                 style: inter(15, color: palette.muted, height: 1.45),
               ),
               const SizedBox(height: 28),
-              PillButton(label: 'Done', onPressed: () => Navigator.of(context).pop()),
+              PillButton(
+                  label: 'Done', onPressed: () => Navigator.of(context).pop()),
               const SizedBox(height: 8),
               TextButton(
                 onPressed: _saving ? null : _send,
@@ -119,7 +120,8 @@ class _ChangeEmailPageState extends State<ChangeEmailPage> {
             Padding(
               padding: const EdgeInsets.only(left: 6, bottom: 6),
               child: Text('Current email',
-                  style: inter(13, weight: FontWeight.w600, color: palette.muted)),
+                  style:
+                      inter(13, weight: FontWeight.w600, color: palette.muted)),
             ),
             Padding(
               padding: const EdgeInsets.only(left: 6, bottom: 22),
@@ -140,7 +142,9 @@ class _ChangeEmailPageState extends State<ChangeEmailPage> {
             ),
             const SizedBox(height: 8),
             PillButton(
-                label: 'Send confirmation link', onPressed: _send, loading: _saving),
+                label: 'Send confirmation link',
+                onPressed: _send,
+                loading: _saving),
             const SizedBox(height: 14),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 6),

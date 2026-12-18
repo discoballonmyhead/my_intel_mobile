@@ -100,6 +100,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         data: {...details, 'username': username, 'role': role.value},
       );
       final user = response.user;
+      // With e-mail confirmation on, Supabase doesn't say "already
+      // registered" (so nobody can probe which e-mails have accounts); it
+      // returns a user with no identities instead and sends no e-mail.
+      if (user != null && (user.identities?.isEmpty ?? false)) {
+        throw ex.AuthException('User already registered');
+      }
       return SignUpResult(
         needsEmailConfirmation: response.session == null,
         user: user == null ? null : AuthUserModel.fromSupabase(user),

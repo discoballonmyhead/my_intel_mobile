@@ -89,16 +89,23 @@ class AuthCubit extends Cubit<AuthState> {
   final UpdatePassword _updatePassword;
   final ResendVerification _resendVerification;
 
-  StreamSubscription<AuthUser?>? _userSub;
   StreamSubscription<AuthStatus>? _statusSub;
 
+  /// One subscription, one emit per auth event: the user and the status
+  /// always change together, so the router never sees a half-updated state
+  /// (e.g. signed out but still "authenticated" for a frame).
   void _listen() {
-    _userSub = _repository.authStateChanges.listen((user) {
-      emit(state.copyWith(user: user));
-    });
-
     _statusSub = _repository.authStatusChanges.listen((status) {
-      emit(state.copyWith(status: status));
+      final user =
+          status == AuthStatus.unauthenticated ? null : _repository.currentUser;
+      emit(AuthState(
+        user: user,
+        status: status,
+        isLoading: state.isLoading,
+        failure: state.failure,
+        needsEmailConfirmation: status == AuthStatus.unauthenticated &&
+            state.needsEmailConfirmation,
+      ));
     });
   }
 
@@ -168,7 +175,6 @@ class AuthCubit extends Cubit<AuthState> {
 
   @override
   Future<void> close() {
-    _userSub?.cancel();
     _statusSub?.cancel();
     return super.close();
   }

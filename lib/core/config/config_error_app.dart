@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Shown instead of the app when the build was made without its
 /// configuration, or with a server-only key that must never ship in an app.

@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:developer' as dev;
 import 'dart:io';
 
+import 'package:http/http.dart' as http;
+
 import 'exceptions.dart';
 import 'failures.dart';
 import '../utils/result.dart';
@@ -26,6 +28,9 @@ Future<Result<T>> guard<T>(Future<T> Function() action) async {
   } on ServerException catch (e) {
     return Err(mapPostgrestCode(e));
   } on SocketException {
+    return const Err(NetworkFailure());
+  } on http.ClientException {
+    // How Supabase reports a request that never reached the server.
     return const Err(NetworkFailure());
   } on TimeoutException {
     return const Err(NetworkFailure('The request timed out.'));

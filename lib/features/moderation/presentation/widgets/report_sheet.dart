@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/di/injection.dart';
@@ -86,16 +86,24 @@ class ReportSheet extends StatelessWidget {
                 Text('Why are you reporting this?',
                     style: theme.textTheme.bodySmall),
                 const SizedBox(height: AppSpacing.md),
-                ...ReportReason.values.map((reason) => RadioListTile<ReportReason>(
-                      contentPadding: EdgeInsets.zero,
-                      value: reason,
-                      groupValue: state.reason,
-                      onChanged: state.isSubmitting
-                          ? null
-                          : (r) => cubit.selectReason(r!),
-                      title: Text(reason.label),
-                      subtitle: Text(reason.description),
-                    )),
+                RadioGroup<ReportReason>(
+                  groupValue: state.reason,
+                  onChanged: (r) {
+                    if (r != null && !state.isSubmitting) cubit.selectReason(r);
+                  },
+                  child: Column(
+                    children: [
+                      for (final reason in ReportReason.values)
+                        RadioListTile<ReportReason>(
+                          contentPadding: EdgeInsets.zero,
+                          value: reason,
+                          enabled: !state.isSubmitting,
+                          title: Text(reason.label),
+                          subtitle: Text(reason.description),
+                        ),
+                    ],
+                  ),
+                ),
                 const SizedBox(height: AppSpacing.sm),
                 TextField(
                   enabled: !state.isSubmitting,

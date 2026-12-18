@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -52,8 +52,9 @@ class _AuthPageState extends State<AuthPage> {
     final auth = context.read<AuthCubit>();
 
     if (!_signUp) {
-      final ok = await auth.signIn(_email.text, _password.text);
-      if (ok && mounted) context.go(AppRoutes.feed);
+      // On success the router moves on by itself (to the page the user was
+      // sent here from, or the feed), because the session changed.
+      await auth.signIn(_email.text, _password.text);
       return;
     }
 

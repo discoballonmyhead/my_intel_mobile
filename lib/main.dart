@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -147,7 +147,6 @@ class _MyAppState extends State<MyApp> {
     // Re-evaluations happen internally via the RouterRefreshStream.
     _router = AppRouter.build(
       authCubit: sl<AuthCubit>(),
-      profileCubit: sl<ProfileCubit>(),
       accessCubit: sl<AccessCubit>(),
     );
   }
@@ -164,7 +163,13 @@ class _MyAppState extends State<MyApp> {
       themeMode: theme.mode,
       routerConfig: _router,
       builder: (context, child) => ResponsiveScope(
-        child: child ?? const SizedBox.shrink(),
+        // Passes this app's theme to packages that still use the old
+        // built-in Material library (video_player, supabase_flutter), so
+        // their widgets match the app. Remove once they move to material_ui.
+        // ignore: deprecated_member_use
+        child: MaterialUiCompatibilityBridge(
+          child: child ?? const SizedBox.shrink(),
+        ),
       ),
     );
   }

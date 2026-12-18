@@ -2,24 +2,35 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
-/// Bridges a [Listenable] (our AuthProvider) into GoRouter's `refreshListenable`
-/// without GoRouter needing to know what it is listening to.
-class RouterRefresh extends ChangeNotifier {
-  RouterRefresh(Listenable listenable) {
-    _listenable = listenable;
-    _listenable.addListener(_onChange);
+/// Turns cubit streams into the single [Listenable] that GoRouter's
+/// `refreshListenable` needs: whenever one of them emits, GoRouter runs its
+/// `redirect` again (e.g. signed in, signed out, banned, password recovery).
+class RouterRefreshStream extends ChangeNotifier {
+  RouterRefreshStream(List<Stream<dynamic>> streams) {
+    for (final stream in streams) {
+      _subscriptions.add(stream.listen((_) => _schedule()));
+    }
   }
 
-  late final Listenable _listenable;
+  final List<StreamSubscription<dynamic>> _subscriptions = [];
+  bool _pending = false;
 
-  void _onChange() {
-    // Coalesce bursts of notifications into a single router refresh.
-    scheduleMicrotask(notifyListeners);
+  /// Several cubits often emit in the same frame (sign-in updates the user,
+  /// the access rules and the profile); one redirect pass is enough.
+  void _schedule() {
+    if (_pending) return;
+    _pending = true;
+    scheduleMicrotask(() {
+      _pending = false;
+      notifyListeners();
+    });
   }
 
   @override
   void dispose() {
-    _listenable.removeListener(_onChange);
+    for (final sub in _subscriptions) {
+      sub.cancel();
+    }
     super.dispose();
   }
 }

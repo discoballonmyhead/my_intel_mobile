@@ -1,4 +1,8 @@
 import 'dart:async';
+import 'dart:developer' as dev;
+import 'dart:io';
+
+import 'package:http/http.dart' as http;
 
 import '../../../../core/constants/user_role.dart';
 import '../../../../core/error/exceptions.dart' as ex;
@@ -78,16 +82,34 @@ class AuthRepositoryImpl implements AuthRepository {
     } on ex.ServerException catch (e) {
       return Err(ServerFailure(e.message, code: e.code));
     } on TimeoutException {
-      return const Err(NetworkFailure());
-    } catch (_) {
+      return const Err(NetworkFailure('The request timed out.'));
+    } on SocketException {
+      return const Err(NetworkFailure(_offline));
+    } on http.ClientException {
+      return const Err(NetworkFailure(_offline));
+    } catch (e) {
+      dev.log('Unexpected auth error: $e', name: 'AuthRepository', error: e);
       return const Err(UnexpectedFailure());
     }
   }
 
   /// Supabase's raw auth strings are terse; these are the ones users actually
   /// hit, rewritten so the UI can show them verbatim.
+  static const _offline =
+      'Can’t reach the server. Check your internet connection and try again.';
+
   String _humanise(String message) {
     final lower = message.toLowerCase();
+    // Supabase reports "no network" / "server not found" as an auth error
+    // whose message is the raw socket error (AuthRetryableFetchException).
+    if (lower.contains('failed host lookup') ||
+        lower.contains('socketexception') ||
+        lower.contains('clientexception') ||
+        lower.contains('connection refused') ||
+        lower.contains('network is unreachable') ||
+        lower.contains('connection closed')) {
+      return _offline;
+    }
     if (lower.contains('invalid login credentials')) {
       return 'That email and password do not match an account.';
     }
